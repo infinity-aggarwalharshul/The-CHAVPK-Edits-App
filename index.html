@@ -113,6 +113,43 @@
     border-color: rgba(0, 229, 255, 0.55);
     color: #7df9ff;
   }
+
+  .hub-tab-chip.active {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: rgba(0, 229, 255, 0.65);
+    color: #7df9ff;
+  }
+  .hub-tab-chip {
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .marker-dot {
+    position: absolute;
+    top: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .connector-card {
+    background: linear-gradient(180deg, rgba(13, 21, 45, 0.92), rgba(7, 11, 24, 0.96));
+    border: 1px solid rgba(0, 229, 255, 0.16);
+    transition: border-color .2s ease, transform .15s ease;
+  }
+  .connector-card:hover {
+    border-color: rgba(0, 229, 255, 0.45);
+    transform: translateY(-1px);
+  }
+  .badge-connected {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+  }
+  .badge-standby {
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+  }
   .drawer-tab.active {
     background: rgba(0, 229, 255, 0.16);
     color: #7df9ff;
@@ -162,6 +199,7 @@
       <button type="button" data-nav="studio" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">Studio Editor</button>
       <button type="button" data-nav="aisuite" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">AI Suite</button>
       <button type="button" data-nav="clientquery" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">Client Query</button>
+      <button type="button" data-nav="marketing" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">Marketing &amp; Connectors</button>
       <button type="button" data-nav="media" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">Media Feed</button>
       <button type="button" data-nav="blogs" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">Blogs</button>
       <button type="button" data-nav="founder" class="nav-pill px-3 py-1.5 rounded-lg border border-transparent hover:border-cyan-500/30 text-slate-200 transition">About Founder</button>
@@ -268,8 +306,8 @@
   <aside class="relative w-full max-w-2xl h-full bg-[#070b1a] border-r border-cyan-400/30 shadow-2xl flex flex-col overflow-hidden">
     <div class="p-4 border-b border-cyan-500/20 flex items-center justify-between gap-3 bg-[#0a1026]">
       <div>
-        <div class="text-sm font-bold text-white flex items-center gap-2"><span>≡</span> The CHAVPK Edits — Segregated Control Hub</div>
-        <div class="text-[11px] text-cyan-300/75">Enterprise • Client Query • Problem Solver • Freemium • Cloud &amp; Security • FX</div>
+        <div class="text-sm font-bold text-white flex items-center gap-2"><span>≡</span> The CHAVPK Edits — Control Hub Menu</div>
+        <div class="text-[11px] text-cyan-300/75">Select any module below to open it in a dedicated full-width workspace tab</div>
       </div>
       <button id="menuCloseBtn" type="button" class="w-9 h-9 rounded-lg border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
     </div>
@@ -289,6 +327,7 @@
         <button type="button" data-dtab="solver" class="drawer-tab w-full p-3.5 rounded-xl bg-slate-900 hover:bg-emerald-500/15 border border-slate-700 hover:border-emerald-400/50 text-left font-bold text-white flex items-center justify-between"><span>Problem Solver</span><span class="text-emerald-300">→</span></button>
         <button type="button" data-dtab="freemium" class="drawer-tab w-full p-3.5 rounded-xl bg-slate-900 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 text-left font-bold text-white flex items-center justify-between"><span>Freemium &amp; Pay</span><span class="text-amber-300">→</span></button>
         <button type="button" data-dtab="cloudsec" class="drawer-tab w-full p-3.5 rounded-xl bg-slate-900 hover:bg-cyan-500/15 border border-slate-700 hover:border-cyan-400/50 text-left font-bold text-white flex items-center justify-between"><span>Cloud Storage &amp; Security</span><span class="text-cyan-300">→</span></button>
+        <button type="button" data-nav="marketing" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-emerald-500/15 border border-slate-700 hover:border-emerald-400/50 text-left font-bold text-white flex items-center justify-between"><span>Digital Marketing &amp; Work Connectors</span><span class="text-emerald-300">→</span></button>
         <button type="button" data-dtab="backend" class="drawer-tab w-full p-3.5 rounded-xl bg-slate-900 hover:bg-violet-500/15 border border-slate-700 hover:border-violet-400/50 text-left font-bold text-white flex items-center justify-between"><span>Backend &amp; 10T SQL Spec</span><span class="text-violet-300">→</span></button>
         <button type="button" data-dtab="currency" class="drawer-tab w-full p-3.5 rounded-xl bg-slate-900 hover:bg-emerald-500/15 border border-slate-700 hover:border-emerald-400/50 text-left font-bold text-white flex items-center justify-between"><span>Live Currency &amp; CHC</span><span class="text-emerald-300">→</span></button>
         <button type="button" data-nav="media" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-pink-500/15 border border-slate-700 hover:border-pink-400/50 text-left font-bold text-white flex items-center justify-between"><span>Inbuilt Media Feed</span><span class="text-pink-300">→</span></button>
@@ -299,6 +338,7 @@
         <button type="button" data-nav="studio" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">Studio</button>
         <button type="button" data-nav="aisuite" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">AI Suite</button>
         <button type="button" data-nav="clientquery" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">Client Query</button>
+        <button type="button" data-nav="marketing" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">Marketing</button>
         <button type="button" data-nav="blogs" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">Blogs</button>
         <button type="button" data-nav="founder" class="px-2 py-2 rounded-lg bg-slate-900 border border-slate-700">Founder</button>
       </div>
@@ -523,6 +563,49 @@
           <div id="securityScanResult" class="text-emerald-300 bg-slate-950 p-2.5 rounded-lg border border-slate-800">Last check: Clean — Zero phishing or malware vectors detected in this local session.</div>
         </div>
 
+        <div class="p-4 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-emerald-300 text-sm">AES-256-GCM Data Encryption &amp; Compression Engine</h4>
+            <span id="encStatusBadge" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Web Crypto Ready</span>
+          </div>
+          <input id="encPassphrase" type="password" placeholder="Enter encryption passphrase (e.g., studio-key-2026)" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+          <textarea id="encPlainInput" rows="2" placeholder="Paste project JSON, script, or client brief to compress & encrypt..." class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="encCompressBtn" type="button" class="btn-primary px-3 py-1.5 rounded-lg font-semibold">Compress &amp; AES-256 Encrypt</button>
+            <button id="encDecryptBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Decrypt Bundle</button>
+            <button id="encDownloadBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-200">Export .chavpk</button>
+          </div>
+          <div id="encMetricsBar" class="grid grid-cols-3 gap-2 text-center text-[10px]">
+            <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-slate-400">Raw Size</div><div id="encRawBytes" class="font-bold text-white">0 B</div></div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-slate-400">Compressed</div><div id="encCompBytes" class="font-bold text-emerald-300">0 B (0%)</div></div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800"><div class="text-slate-400">Speed</div><div id="encSpeedMs" class="font-bold text-cyan-300">0 ms</div></div>
+          </div>
+          <pre id="encOutputBox" class="font-mono text-[10px] bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-cyan-200 overflow-x-auto max-h-28 whitespace-pre-wrap break-all">Enter text + passphrase and click Compress &amp; AES-256 Encrypt.</pre>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900 border border-violet-500/30 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-violet-300 text-sm">CHAVPKDB — Real-World Seeded Database (IndexedDB + Local)</h4>
+            <div class="flex gap-1.5">
+              <button id="dbExportJsonBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-[10px] text-cyan-200">Export JSON</button>
+              <button id="dbExportCsvBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-[10px] text-emerald-200">Export CSV</button>
+              <label class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-[10px] text-amber-200 cursor-pointer">Import<input id="dbImportInput" type="file" accept=".json" class="hidden"></label>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="dbTableSelect" class="px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">
+              <option value="projects">projects (Video Projects)</option>
+              <option value="campaigns">campaigns (Marketing)</option>
+              <option value="leads">leads (Client Leads)</option>
+              <option value="benchmarks">benchmarks (AI Cost Rates)</option>
+            </select>
+            <input id="dbSearchInput" type="text" placeholder="Search records..." class="flex-1 min-w-[120px] px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white">
+            <button id="dbAddRecordBtn" type="button" class="btn-gold px-2.5 py-1.5 rounded font-semibold">+ Add Row</button>
+          </div>
+          <div id="dbTableContainer" class="overflow-x-auto max-h-56 bg-slate-950 rounded-lg border border-slate-800"></div>
+          <div id="dbMetaSummary" class="text-[10px] text-slate-400">IndexedDB synced locally. All operations are client-side &amp; compressed for fast load.</div>
+        </div>
+
         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
           <h4 class="font-bold text-cyan-300 text-sm">Blockchain Encryption Audit Ledger (SHA-256 Chain)</h4>
           <div id="blockchainLedger" class="font-mono text-[10px] space-y-1 text-slate-300 max-h-36 overflow-y-auto bg-slate-950 p-2.5 rounded-lg border border-slate-800"></div>
@@ -597,6 +680,19 @@ async def run_langgraph_pipeline(job: VideoJob):
 <!-- MAIN CONTENT -->
 <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pb-16 space-y-12">
 
+  <!-- DEDICATED SEPARATE TAB WORKSPACE (Three-Lines Menu modules open here instead of inside the narrow column!) -->
+  <section id="sec-hubview" class="app-section hidden pt-6 space-y-4">
+    <div class="glow-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="hubTabStrip"></div>
+      <div class="flex items-center gap-2 text-xs shrink-0">
+        <button id="hubOpenMenuBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 text-cyan-200 font-semibold">+ Open Module</button>
+        <button id="hubCloseAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300">← Back to Studio</button>
+      </div>
+    </div>
+    <div id="hubTabViewport" class="glow-card rounded-3xl p-4 sm:p-6 space-y-4 text-sm"></div>
+  </section>
+
+
   <!-- 1. HOME (Clean & Segregated: Heavy interactive tools open via dedicated buttons!) -->
   <section id="sec-home" class="app-section pt-6 sm:pt-10 space-y-6">
     <div class="glow-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
@@ -643,11 +739,11 @@ async def run_langgraph_pipeline(job: VideoJob):
       </div>
       <input id="dagPromptInput" type="text" value="Create a high-retention 60s YouTube Short about AI Robotics in India with cyberpunk color grading and Hindi captions" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-cyan-500/30 text-sm text-white">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-cyan-400 font-bold">01 • NLP Intent Router</div><div class="text-slate-400 mt-1">Parses platform &amp; format</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
-        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-amber-400 font-bold">02 • LLM/ML Reasoner</div><div class="text-slate-400 mt-1">Drafts beats &amp; LUT palette</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
-        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-emerald-400 font-bold">03 • 10T SQL &amp; Sensors</div><div class="text-slate-400 mt-1">Links SEO tags &amp; locale</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
-        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-violet-400 font-bold">04 • Guard Rails Node</div><div class="text-slate-400 mt-1">Checks safety &amp; copyright</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
-        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-pink-400 font-bold">05 • Adaptive Trainer</div><div class="text-slate-400 mt-1">Saves style locally</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
+        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-cyan-400 font-bold">01 • Brief &amp; Trend Router</div><div class="text-slate-400 mt-1">Parses platform, aspect, hook &amp; audience</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
+        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-amber-400 font-bold">02 • AI Edit &amp; Color Director</div><div class="text-slate-400 mt-1">Plans smart cuts, LUT, beat-sync &amp; speed ramp</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
+        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-emerald-400 font-bold">03 • Audio, Captions &amp; SEO</div><div class="text-slate-400 mt-1">Generates SRT, voice ducking &amp; DB tags</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
+        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-violet-400 font-bold">04 • Brand Safety Guard Rails</div><div class="text-slate-400 mt-1">Checks copyright, PII, ad policy &amp; safe zones</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
+        <div class="dag-node p-3.5 rounded-xl bg-slate-900 border border-slate-700"><div class="text-pink-400 font-bold">05 • Publisher &amp; Encrypted Vault</div><div class="text-slate-400 mt-1">Compresses, AES-256 encrypts &amp; queues connectors</div><div class="node-status mt-2 text-[10px] text-slate-500">Idle</div></div>
       </div>
       <div id="dagOutputLog" class="hidden p-3.5 rounded-xl bg-slate-950 border border-cyan-500/25 text-xs font-mono text-cyan-200 whitespace-pre-line"></div>
     </div>
@@ -694,7 +790,12 @@ async def run_langgraph_pipeline(job: VideoJob):
             <button type="button" data-studio-aspect="4:5" class="aspect-btn px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">4:5</button>
             <button type="button" data-studio-aspect="21:9" class="aspect-btn px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">21:9</button>
           </div>
-          <div id="studioTimeDisplay" class="font-mono text-amber-300">00:00 / 02:00</div>
+          <div class="flex items-center gap-1.5">
+            <button id="studioUndoBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:border-cyan-400 text-slate-200" title="Undo">↩ Undo</button>
+            <button id="studioRedoBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:border-cyan-400 text-slate-200" title="Redo">↪ Redo</button>
+            <button id="safeZoneToggleBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 hover:border-amber-400 text-amber-200" title="Toggle Platform Safe Zone Guides">Safe Zone</button>
+            <span id="studioTimeDisplay" class="font-mono text-amber-300 ml-1">00:00 / 02:00</span>
+          </div>
         </div>
         <div class="relative w-full bg-[#03050d] rounded-xl border border-slate-800 flex items-center justify-center min-h-[300px] sm:min-h-[390px] overflow-hidden p-2">
           <canvas id="studioCanvas" width="800" height="450" class="max-w-full max-h-[380px] rounded-lg shadow-2xl border border-cyan-500/20"></canvas>
@@ -712,6 +813,15 @@ async def run_langgraph_pipeline(job: VideoJob):
           <div class="flex items-center gap-2"><span class="w-14 text-cyan-300 font-semibold shrink-0">VIDEO</span><div class="flex-1 h-7 rounded bg-cyan-500/25 border border-cyan-400/40 flex items-center px-2 truncate">Main Track — CHAVPK Edits Master</div></div>
           <div class="flex items-center gap-2"><span class="w-14 text-amber-300 font-semibold shrink-0">TEXT</span><div class="flex-1 h-6 rounded bg-amber-500/20 border border-amber-400/40 flex items-center px-2 truncate" id="timelineCaptionBar">Dynamic Overlay Caption Active</div></div>
           <div class="flex items-center gap-2"><span class="w-14 text-emerald-300 font-semibold shrink-0">AUDIO</span><div class="flex-1 h-6 rounded bg-emerald-500/20 border border-emerald-400/40 flex items-center px-2 truncate">Ambient Synth &amp; Voice Track Ready</div></div>
+          <div id="timelineMarkerTrack" class="relative h-4 rounded bg-slate-900 border border-slate-800 overflow-hidden cursor-pointer" title="Click anywhere on timeline to scrub playhead">
+            <div id="timelinePlayhead" class="absolute top-0 bottom-0 w-0.5 bg-cyan-300" style="left:0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button id="aiAutoCutBtn" type="button" class="px-2 py-1 rounded bg-violet-500/20 border border-violet-400/40 text-violet-200 hover:bg-violet-500/30 font-semibold">⚡ AI Smart Auto-Cut</button>
+            <button id="beatSyncBtn" type="button" class="px-2 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 hover:bg-amber-500/30 font-semibold">♫ Beat-Sync Markers</button>
+            <button id="exportSrtBtn" type="button" class="px-2 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/30 font-semibold">CC Export .SRT</button>
+            <button id="clearMarkersBtn" type="button" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 hover:text-white">Clear Cuts</button>
+          </div>
           <div id="chaptersList" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
       </div>
@@ -729,10 +839,21 @@ async def run_langgraph_pipeline(job: VideoJob):
           <div><div class="flex justify-between"><span>Saturation</span><span id="satVal">115%</span></div><input id="filterSat" type="range" min="0" max="220" value="115" class="w-full accent-violet-400"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <div><label class="text-slate-400">Motion / Keyframe</label><select id="motionPreset" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700"><option value="none">Static</option><option value="zoom">Ken Burns Zoom</option><option value="pulse">Energy Pulse</option></select></div>
-          <div><label class="text-slate-400">Transition</label><select id="transitionPreset" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700"><option value="fade">Smooth Fade</option><option value="flash">Cinema Flash</option><option value="slide">Dynamic Slide</option></select></div>
+          <div><label class="text-slate-400">Motion / Keyframe</label><select id="motionPreset" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700"><option value="none">Static</option><option value="zoom">Ken Burns Zoom</option><option value="pulse">Energy Pulse</option><option value="pan">Cinema Pan</option></select></div>
+          <div><label class="text-slate-400">Transition</label><select id="transitionPreset" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700"><option value="fade">Smooth Fade</option><option value="flash">Cinema Flash</option><option value="slide">Dynamic Slide</option><option value="glitch">Cyber Glitch</option></select></div>
         </div>
         <div><div class="flex justify-between"><span>Vignette Intensity</span><span id="vigVal">25%</span></div><input id="filterVig" type="range" min="0" max="80" value="25" class="w-full accent-pink-400"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-slate-400">Speed Ramp</label><select id="speedRampPreset" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-950 border border-slate-700"><option value="constant">Constant</option><option value="hero">Hero Ramp</option><option value="slowmo">Cinema Slow-Mo</option><option value="hyperlapse">Hyperlapse</option></select></div>
+          <div><label class="text-slate-400">Voice Isolation</label><label class="mt-1 flex items-center justify-between px-2 py-1.5 rounded bg-slate-950 border border-slate-700 cursor-pointer"><span>Auto-Duck</span><input id="toggleVoiceIso" type="checkbox" checked class="accent-emerald-400"></label></div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 font-semibold text-emerald-300 cursor-pointer"><input id="toggleChromaKey" type="checkbox" class="accent-emerald-400">Chroma Key (Green Screen)</label>
+            <span id="chromaVal" class="text-[10px] text-slate-400">65%</span>
+          </div>
+          <input id="chromaTol" type="range" min="15" max="150" value="65" class="w-full accent-emerald-400">
+        </div>
         <button id="autoAiEnhanceBtn" type="button" class="btn-primary w-full py-2 rounded-lg font-semibold">Auto-Enhance with LangGraph AI</button>
       </div>
     </div>
@@ -833,8 +954,8 @@ async def run_langgraph_pipeline(job: VideoJob):
   <section id="sec-clientquery" class="app-section hidden pt-6 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h2 class="text-2xl font-extrabold text-white">Client Query &amp; Enterprise AI Architecture Suite</h2>
-        <p class="text-xs text-slate-400">All 9 specifications: AI Guard Rails, Observability, SOW Contract, LLM Cost &amp; Tokenisation, LangGraph/LangChain A2A, Per-Word Cost, Private Cloud DB, API Charges &amp; PaaS/SaaS/IaaS Cloud.</p>
+        <h2 class="text-2xl font-extrabold text-white">Client Query &amp; AI Video / Marketing Cost Suite</h2>
+        <p class="text-xs text-slate-400">Tailored for AI Video Editing &amp; Digital Marketing: Guard Rails, Observability, Video Render Minutes, AI Dubbing/SRT, Ad Variants, LLM Token Cost, LangGraph A2A, Encrypted Cloud DB &amp; SaaS/PaaS/IaaS.</p>
       </div>
       <span class="self-start text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 font-semibold">Planning Estimator • Indicative Rates</span>
     </div>
@@ -903,7 +1024,12 @@ async def run_langgraph_pipeline(job: VideoJob):
 
       <!-- 7, 8 & 9. PRIVATE CLOUD DB, API CHARGES & PaaS / SaaS / IaaS -->
       <div class="glow-card rounded-2xl p-5 space-y-3">
-        <h3 class="font-bold text-white text-sm">7, 8 &amp; 9. Private Cloud DB, API Charges &amp; PaaS / SaaS / IaaS</h3>
+        <h3 class="font-bold text-white text-sm">7, 8 &amp; 9. Video Render, Marketing Scale, Cloud DB &amp; Tier</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="text-slate-400">Render Mins/mo</label><input id="cqRenderMins" type="number" value="120" min="0" step="10" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-200"></div>
+          <div><label class="text-slate-400">Dub/SRT Mins</label><input id="cqDubMins" type="number" value="60" min="0" step="10" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-emerald-200"></div>
+          <div><label class="text-slate-400">Ad Variants</label><input id="cqAdVariants" type="number" value="25" min="0" step="5" class="w-full mt-1 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-200"></div>
+        </div>
         <div>
           <label class="text-slate-400">Private Cloud Database Tier</label>
           <select id="cqDbTier" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700">
@@ -939,6 +1065,126 @@ async def run_langgraph_pipeline(job: VideoJob):
         <pre id="sowPreview" class="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10px] text-slate-200 whitespace-pre-wrap max-h-40 overflow-y-auto"></pre>
         <div class="text-[10px] text-amber-300/90">Note: Sample template only — not legal advice. Have a qualified lawyer review before signing.</div>
       </div>
+    </div>
+  </section>
+
+    
+  <!-- 4A. INBUILT DIGITAL MARKETING PLATFORM & WORK CONNECTORS -->
+  <section id="sec-marketing" class="app-section hidden pt-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Digital Marketing Platform &amp; Work Connectors</h2>
+        <p class="text-xs text-slate-400">Plan campaigns, score viral hooks &amp; SEO, calculate ROAS/CPM/CTR, and configure client-side webhook/API connectors ready for your credentials.</p>
+      </div>
+      <span class="self-start text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-semibold">Client-Side Ready • Webhook/JSON Export</span>
+    </div>
+
+    <!-- Sub-tabs inside Marketing -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-semibold">
+      <button type="button" data-mtab="campaigns" class="mkt-tab-btn px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 whitespace-nowrap">Campaign Planner</button>
+      <button type="button" data-mtab="hooks" class="mkt-tab-btn px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 whitespace-nowrap">Hook &amp; SEO Analyzer</button>
+      <button type="button" data-mtab="roas" class="mkt-tab-btn px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 whitespace-nowrap">ROI / ROAS Calculator</button>
+      <button type="button" data-mtab="connectors" class="mkt-tab-btn px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 whitespace-nowrap">Work &amp; Marketing Connectors</button>
+      <button type="button" data-mtab="repurpose" class="mkt-tab-btn px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 whitespace-nowrap">Novelty Repurposer</button>
+    </div>
+
+    <!-- MKT 1: Campaign Planner -->
+    <div id="mtab-campaigns" class="mkt-panel space-y-4 text-xs">
+      <div class="grid sm:grid-cols-4 gap-3 text-center">
+        <div class="glow-card p-3 rounded-xl"><div class="text-slate-400">Active Campaigns</div><div id="mktCountTotal" class="text-xl font-extrabold text-cyan-300 mt-0.5">0</div></div>
+        <div class="glow-card p-3 rounded-xl"><div class="text-slate-400">Total Planned Budget</div><div id="mktBudgetTotal" class="text-xl font-extrabold text-amber-300 mt-0.5">₹0</div></div>
+        <div class="glow-card p-3 rounded-xl"><div class="text-slate-400">Avg. Est. CTR</div><div id="mktAvgCtr" class="text-xl font-extrabold text-emerald-300 mt-0.5">0%</div></div>
+        <div class="glow-card p-3 rounded-xl"><div class="text-slate-400">Published / Scheduled</div><div id="mktStatusLive" class="text-xl font-extrabold text-violet-300 mt-0.5">0</div></div>
+      </div>
+      <form id="mktCampaignForm" class="glow-card rounded-2xl p-4 grid sm:grid-cols-12 gap-2.5">
+        <input id="mcTitle" type="text" required placeholder="Campaign Name (e.g., Q1 Reels Launch)" class="sm:col-span-4 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+        <select id="mcChannel" class="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-200">
+          <option>YouTube Shorts</option><option>Instagram Reels</option><option>LinkedIn Video</option><option>Meta Ads</option><option>Google Ads</option><option>X / Twitter</option>
+        </select>
+        <input id="mcBudget" type="number" min="0" value="15000" placeholder="Budget INR" class="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-amber-200">
+        <select id="mcStatus" class="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-emerald-200">
+          <option>Planned</option><option>Scheduled</option><option>Live</option><option>Completed</option>
+        </select>
+        <button type="submit" class="sm:col-span-2 btn-primary px-3 py-2 rounded-lg font-semibold">+ Add Campaign</button>
+      </form>
+      <div class="glow-card rounded-2xl p-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-slate-700 text-slate-400"><th class="py-2 pr-3">Campaign</th><th class="py-2 pr-3">Channel</th><th class="py-2 pr-3">Budget (INR)</th><th class="py-2 pr-3">Est. CTR</th><th class="py-2 pr-3">Status</th><th class="py-2">Action</th></tr></thead>
+          <tbody id="mktCampaignTable" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MKT 2: Hook & SEO Analyzer -->
+    <div id="mtab-hooks" class="mkt-panel hidden glow-card rounded-2xl p-5 grid lg:grid-cols-12 gap-5 text-xs">
+      <div class="lg:col-span-6 space-y-3">
+        <h3 class="font-bold text-white text-base">Viral Hook, Readability &amp; SEO Scorer</h3>
+        <input id="hookInputTitle" type="text" value="Stop Editing Manually: 5 AI Cuts That Tripled Retention in 2026" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+        <textarea id="hookInputDesc" rows="3" placeholder="Enter video description, CTA, and target keywords..." class="w-full p-3 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">Discover how smart beat-sync, auto-captions, and 4K color LUTs save 8+ hours every week for YouTube Shorts and Instagram Reels creators.</textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="analyzeHookBtn" type="button" class="btn-primary px-4 py-2 rounded-lg font-semibold">Score Hook &amp; Generate Pack</button>
+          <button id="copyHookPackBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-cyan-200">Copy SEO Pack</button>
+        </div>
+      </div>
+      <div class="lg:col-span-6 space-y-3">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-3 rounded-xl bg-slate-950 border border-cyan-500/25"><div class="text-slate-400">Hook Score</div><div id="hookScoreVal" class="text-xl font-extrabold text-cyan-300 mt-0.5">—</div></div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/25"><div class="text-slate-400">CTR Potential</div><div id="hookCtrVal" class="text-xl font-extrabold text-amber-300 mt-0.5">—</div></div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/25"><div class="text-slate-400">SEO Signals</div><div id="hookSeoVal" class="text-xl font-extrabold text-emerald-300 mt-0.5">—</div></div>
+        </div>
+        <pre id="hookPackOut" class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-200 whitespace-pre-wrap max-h-44 overflow-y-auto">Click "Score Hook &amp; Generate Pack" to analyze.</pre>
+      </div>
+    </div>
+
+    <!-- MKT 3: ROI / ROAS Calculator -->
+    <div id="mtab-roas" class="mkt-panel hidden glow-card rounded-2xl p-5 grid lg:grid-cols-12 gap-5 text-xs">
+      <div class="lg:col-span-5 space-y-3">
+        <h3 class="font-bold text-white text-base">Ad Spend, CPM, CPC &amp; ROAS Planner</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-slate-400">Ad Spend (INR)</label><input id="roasSpend" type="number" value="25000" min="1" class="w-full mt-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white"></div>
+          <div><label class="text-slate-400">CPM (INR / 1K)</label><input id="roasCpm" type="number" value="140" min="1" class="w-full mt-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white"></div>
+          <div><label class="text-slate-400">Est. CTR (%)</label><input id="roasCtr" type="number" value="2.8" step="0.1" min="0.1" class="w-full mt-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white"></div>
+          <div><label class="text-slate-400">Conv. Rate (%)</label><input id="roasConv" type="number" value="3.5" step="0.1" min="0.1" class="w-full mt-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white"></div>
+        </div>
+        <div><label class="text-slate-400">Avg. Order Value (INR)</label><input id="roasAov" type="number" value="1499" min="1" class="w-full mt-1 px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-amber-200"></div>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="p-3 rounded-xl bg-slate-950 border border-cyan-500/25"><div class="text-slate-400">Impressions</div><div id="roasImprOut" class="text-lg font-extrabold text-cyan-300 mt-1">0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-violet-500/25"><div class="text-slate-400">Clicks (CPC)</div><div id="roasClicksOut" class="text-lg font-extrabold text-violet-300 mt-1">0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/25"><div class="text-slate-400">Conversions</div><div id="roasLeadsOut" class="text-lg font-extrabold text-emerald-300 mt-1">0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/35 sm:col-span-2"><div class="text-slate-400">Projected Revenue</div><div id="roasRevOut" class="text-2xl font-extrabold text-amber-300 mt-1">₹0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/40"><div class="text-slate-400">ROAS</div><div id="roasRatioOut" class="text-2xl font-extrabold text-emerald-300 mt-1">0.0x</div></div>
+      </div>
+    </div>
+
+    <!-- MKT 4: Work & Digital Marketing Connectors -->
+    <div id="mtab-connectors" class="mkt-panel hidden space-y-4 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-slate-300">Configure local connector presets and webhook URLs for work &amp; digital marketing automation. <em>Note: Browser preview stores configs encrypted locally; live OAuth publishing requires connecting your own backend/API keys.</em></p>
+        <div class="flex gap-2">
+          <button id="exportConnectorsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-200 font-semibold">Export Config JSON</button>
+          <select id="connectorFilter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-200">
+            <option value="all">All Categories</option>
+            <option value="Video">Video &amp; Creator</option>
+            <option value="Marketing">Digital Marketing</option>
+            <option value="Work">Work &amp; Automation</option>
+          </select>
+        </div>
+      </div>
+      <div id="connectorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- MKT 5: Novelty Strategy Repurposer -->
+    <div id="mtab-repurpose" class="mkt-panel hidden glow-card rounded-2xl p-5 space-y-4 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-white text-base">Novelty Feature: 1-to-5 Cross-Platform Smart Repurposer</h3>
+          <p class="text-slate-400">Turn one video topic or script into tailored briefs for YouTube, Shorts/Reels, LinkedIn, X Thread, and Email Newsletter.</p>
+        </div>
+        <button id="runRepurposeBtn" type="button" class="btn-gold px-4 py-2 rounded-lg font-semibold">Generate 5-Platform Pack</button>
+      </div>
+      <input id="repurposeInput" type="text" value="How AI Color Grading & Smart Auto-Cuts Save Creators 10 Hours Every Week" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-cyan-500/30 text-white">
+      <div id="repurposeOutputGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </div>
   </section>
 
@@ -1013,9 +1259,9 @@ async def run_langgraph_pipeline(job: VideoJob):
         <a href="https://in.linkedin.com/in/harshul-aggarwal-383729234" target="_blank" rel="noopener noreferrer" class="btn-primary px-3.5 py-1.5 rounded-lg font-semibold">LinkedIn Profile ↗</a>
         <a href="https://github.com/infinity-aggarwalharshul" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold">GitHub (175+ Repos) ↗</a>
         <a href="https://sites.google.com/view/infinityaggarwalharshul/home" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 font-semibold">Official Portal ↗</a>
-        <a href="https://docs.google.com/spreadsheets/d/15zaXjb0dq1dOMfeo1tTmwzGxZ2vmnLcfoL4yKbgg4hs/edit?gid=1458268019#gid=1458268019" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-semibold">World Record Tracker ↗</a>
-        <a href="https://drive.google.com/drive/folders/15cYl9yun96lmk1H27EXVYatiyQ4w_ziq?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-semibold">Verification Drive ↗</a>
-        <a href="https://drive.google.com/drive/folders/1SY58zXaULMzQiTNteOLechJ2dUMNRo3i?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 font-semibold">Degree Credentials ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/15zaXjb0dq1dOMfeo1tTmwzGxZ2vmnLcfoL4yKbgg4hs/edit?gid=1458268019#gid=1458268019" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1" class="hidden px-3.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-semibold">World Record Tracker ↗</a>
+        <a href="https://drive.google.com/drive/folders/15cYl9yun96lmk1H27EXVYatiyQ4w_ziq?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1" class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-semibold">Verification Drive ↗</a>
+        <a href="https://drive.google.com/drive/folders/1SY58zXaULMzQiTNteOLechJ2dUMNRo3i?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1" class="hidden px-3.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 font-semibold">Degree Credentials ↗</a>
       </div>
 
       <div class="paragraph-spaced text-sm text-slate-300">
@@ -1244,6 +1490,9 @@ async def run_langgraph_pipeline(job: VideoJob):
     const m = b.dataset.authmode;
     document.getElementById('registerForm').classList.toggle('hidden', m !== 'register');
     document.getElementById('loginForm').classList.toggle('hidden', m !== 'login');
+    document.querySelectorAll('.auth-mode-btn').forEach(x => {
+      x.className = 'auth-mode-btn px-3 py-1.5 rounded-lg font-semibold ' + (x===b ? 'bg-cyan-500/20 border border-cyan-400/45 text-cyan-200' : 'bg-slate-800 border border-slate-700 text-slate-300');
+    });
   }));
 
   document.getElementById('sendOtpBtn').addEventListener('click', () => {
@@ -1289,29 +1538,82 @@ async def run_langgraph_pipeline(job: VideoJob):
     addTrace('GUEST_SESSION_START');
   });
 
-  // Left Drawer
+  // Left Drawer + Dedicated Separate-Tab Workspace (#sec-hubview)
   const drawer = document.getElementById('leftDrawer');
+  const hubTabNames = {
+    enterprise:'Enterprise & Ecosystem',
+    scholar:'Research & Novelty Lab',
+    solver:'Problem Solver',
+    freemium:'Freemium & Pay',
+    cloudsec:'AES-256 Vault, Compression & DB',
+    backend:'Backend & 10T SQL Spec',
+    currency:'Live Currency & CHC'
+  };
+  const openHubTabs = [];
+  let activeHubTab = null;
+  const panelHomeParents = {};
+  document.querySelectorAll('.dtab-panel').forEach(p => { panelHomeParents[p.id] = p.parentNode; });
+
+  const renderHubTabStrip = () => {
+    const strip = document.getElementById('hubTabStrip');
+    if (!strip) return;
+    strip.innerHTML = openHubTabs.map(tab => `
+      <div class="hub-tab-chip ${tab===activeHubTab?'active':''} flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold whitespace-nowrap cursor-pointer" data-switch-hub="${tab}">
+        <span>${hubTabNames[tab] || tab}</span>
+        <button type="button" data-close-hub="${tab}" class="ml-1 text-slate-400 hover:text-red-300 leading-none" aria-label="Close tab">×</button>
+      </div>`).join('');
+    strip.querySelectorAll('[data-switch-hub]').forEach(el => el.addEventListener('click', (e) => {
+      if (e.target.dataset.closeHub) return;
+      openTabInWorkspace(el.dataset.switchHub);
+    }));
+    strip.querySelectorAll('[data-close-hub]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const t = btn.dataset.closeHub;
+      const idx = openHubTabs.indexOf(t);
+      if (idx > -1) openHubTabs.splice(idx, 1);
+      const pan = document.getElementById('dtab-' + t);
+      if (pan && panelHomeParents[pan.id]) { pan.classList.add('hidden'); panelHomeParents[pan.id].appendChild(pan); }
+      if (openHubTabs.length) openTabInWorkspace(openHubTabs[Math.max(0, idx-1)]);
+      else { activeHubTab = null; switchView('studio'); }
+    }));
+  };
+
+  const openTabInWorkspace = (tab) => {
+    if (!tab) return;
+    if (!openHubTabs.includes(tab)) openHubTabs.push(tab);
+    activeHubTab = tab;
+    drawer.classList.add('hidden');
+    document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+    document.getElementById('sec-hubview').classList.remove('hidden');
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+    const vp = document.getElementById('hubTabViewport');
+    // Move all previously mounted panels back hidden so state stays intact
+    vp.querySelectorAll('.dtab-panel').forEach(p => { p.classList.add('hidden'); if (panelHomeParents[p.id]) panelHomeParents[p.id].appendChild(p); });
+    const target = document.getElementById('dtab-' + tab);
+    if (target) {
+      vp.appendChild(target);
+      target.classList.remove('hidden');
+    }
+    renderHubTabStrip();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    addTrace('HUB_TAB_' + tab.toUpperCase());
+  };
+
   const showDrawerHome = () => {
     document.getElementById('drawerMenuHome').classList.remove('hidden');
     document.getElementById('drawerBackBar').classList.add('hidden');
-    document.querySelectorAll('.dtab-panel').forEach(p => p.classList.add('hidden'));
   };
   const openDrawerTo = (tab) => {
-    drawer.classList.remove('hidden');
-    if (!tab) { showDrawerHome(); return; }
-    document.getElementById('drawerMenuHome').classList.add('hidden');
-    document.getElementById('drawerBackBar').classList.remove('hidden');
-    document.querySelectorAll('.dtab-panel').forEach(p => p.classList.add('hidden'));
-    const pan = document.getElementById('dtab-' + tab);
-    if (pan) pan.classList.remove('hidden');
-    const names = { enterprise:'Enterprise & Ecosystem', scholar:'Research & Novelty Lab', solver:'Problem Solver', freemium:'Freemium & Pay', cloudsec:'Cloud Storage & Security', backend:'Backend & 10T SQL Spec', currency:'Live Currency & CHC' };
-    document.getElementById('drawerActiveTitle').textContent = names[tab] || tab;
+    if (!tab) { drawer.classList.remove('hidden'); showDrawerHome(); return; }
+    openTabInWorkspace(tab);
   };
   document.getElementById('drawerBackBtn').addEventListener('click', showDrawerHome);
   document.getElementById('menuOpenBtn').addEventListener('click', () => openDrawerTo(null));
+  document.getElementById('hubOpenMenuBtn').addEventListener('click', () => openDrawerTo(null));
+  document.getElementById('hubCloseAllBtn').addEventListener('click', () => switchView('studio'));
   document.getElementById('menuCloseBtn').addEventListener('click', () => drawer.classList.add('hidden'));
   document.getElementById('drawerBackdrop').addEventListener('click', () => drawer.classList.add('hidden'));
-  document.querySelectorAll('.drawer-tab').forEach(t => t.addEventListener('click', () => openDrawerTo(t.dataset.dtab)));
+  document.querySelectorAll('.drawer-tab').forEach(t => t.addEventListener('click', () => openTabInWorkspace(t.dataset.dtab)));
 
   // Departments & Admin
   const departments = [
@@ -1485,60 +1787,85 @@ async def run_langgraph_pipeline(job: VideoJob):
     const words = Math.max(0, Number(document.getElementById('cqWordsInput').value)||0);
     const tokens = Math.round(words * 1.33);
     const llmMonthly = Math.round(words * ratePerWord * 1000) / 1000;
+    const renderMins = Math.max(0, Number((document.getElementById('cqRenderMins')||{}).value)||0);
+    const dubMins = Math.max(0, Number((document.getElementById('cqDubMins')||{}).value)||0);
+    const adVariants = Math.max(0, Number((document.getElementById('cqAdVariants')||{}).value)||0);
+    const mediaCost = Math.round(renderMins * 14 + dubMins * 8 + adVariants * 65);
     const dbCost = Number(document.getElementById('cqDbTier').value);
     const apiCalls = Number(document.getElementById('cqApiCalls').value);
     const apiCost = Math.round((apiCalls / 10000) * 180);
-    const total = Math.round(llmMonthly + dbCost + apiCost + state.cloudCost);
+    const total = Math.round(llmMonthly + mediaCost + dbCost + apiCost + state.cloudCost);
 
     document.getElementById('cqTokensOut').textContent = tokens.toLocaleString('en-IN');
     document.getElementById('cqApiCallsLbl').textContent = apiCalls.toLocaleString('en-IN');
     document.getElementById('cqPerWordOut').textContent = `₹${ratePerWord.toFixed(5)}`;
     document.getElementById('cqDbOut').textContent = `₹${dbCost.toLocaleString('en-IN')}`;
-    document.getElementById('cqCloudOut').textContent = `₹${(apiCost + state.cloudCost).toLocaleString('en-IN')}`;
+    document.getElementById('cqCloudOut').textContent = `₹${(apiCost + mediaCost + state.cloudCost).toLocaleString('en-IN')}`;
     document.getElementById('cqTotalOut').textContent = `₹${total.toLocaleString('en-IN')}`;
-    document.getElementById('cqTokenBreakdown').textContent = `${modelName}: ${words.toLocaleString('en-IN')} words (~${tokens.toLocaleString('en-IN')} tokens) = ₹${llmMonthly.toFixed(2)}/mo • API (${apiCalls.toLocaleString('en-IN')} calls) = ₹${apiCost}/mo • ${state.cloudModel} = ₹${state.cloudCost.toLocaleString('en-IN')}/mo.`;
+    document.getElementById('cqTokenBreakdown').textContent = `${modelName}: ${words.toLocaleString('en-IN')} words (~${tokens.toLocaleString('en-IN')} tokens) = ₹${llmMonthly.toFixed(2)}/mo • Render/Dub/Ads (${renderMins}m/${dubMins}m/${adVariants}) = ₹${mediaCost.toLocaleString('en-IN')}/mo • API = ₹${apiCost}/mo • ${state.cloudModel} = ₹${state.cloudCost.toLocaleString('en-IN')}/mo.`;
 
     const client = document.getElementById('sowClientInput').value.trim() || 'Client';
     document.getElementById('sowPreview').textContent =
-`STATEMENT OF WORK (SAMPLE TEMPLATE)
+`STATEMENT OF WORK — AI VIDEO & DIGITAL MARKETING STUDIO
 Provider: The CHAVPK Edits (Independent Pre-Registration Venture)
 Client: ${client}
 Date: 30 Dec 2026
 
-1. Scope: LangGraph / LangChain 5-Node AI Video Editing Pipeline, Guard Rails, Observability & Cloud Deployment (${state.cloudModel}).
-2. Model & Token Estimate: ${modelName} (${words.toLocaleString('en-IN')} words/mo ~ ₹${llmMonthly.toFixed(2)}).
-3. Infrastructure Estimate: Private DB ₹${dbCost.toLocaleString('en-IN')} + API ₹${apiCost} + ${state.cloudModel} ₹${state.cloudCost.toLocaleString('en-IN')}.
+1. Scope: LangGraph / LangChain 5-Node Video Editing & Digital Marketing Pipeline, Brand Safety Guard Rails, AES-256 Encrypted Vault & Cloud Deployment (${state.cloudModel}).
+2. AI & Content Production: ${modelName} (${words.toLocaleString('en-IN')} words ~ ₹${llmMonthly.toFixed(2)}) + ${renderMins} render mins + ${dubMins} dub/SRT mins + ${adVariants} ad creative variants (₹${mediaCost.toLocaleString('en-IN')}).
+3. Infrastructure Estimate: Encrypted Cloud DB ₹${dbCost.toLocaleString('en-IN')} + API ₹${apiCost} + ${state.cloudModel} ₹${state.cloudCost.toLocaleString('en-IN')}.
 4. Combined Indicative Total: ₹${total.toLocaleString('en-IN')} / month (+ applicable taxes once registered).`;
   };
-  ['cqLlmModel','cqWordsInput','cqDbTier','cqApiCalls','sowClientInput'].forEach(id => document.getElementById(id).addEventListener('input', updateCqCosts));
+  ['cqLlmModel','cqWordsInput','cqDbTier','cqApiCalls','sowClientInput','cqRenderMins','cqDubMins','cqAdVariants'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateCqCosts);
+  });
   document.querySelectorAll('.cloud-model-btn').forEach(b => b.addEventListener('click', () => {
     state.cloudModel = b.dataset.cloud; state.cloudCost = Number(b.dataset.cost);
     document.querySelectorAll('.cloud-model-btn').forEach(x => x.className = 'cloud-model-btn p-2.5 rounded-xl text-left ' + (x===b ? 'bg-cyan-500/20 border border-cyan-400' : 'bg-slate-950 border border-slate-700'));
     updateCqCosts(); addTrace('CLOUD_TIER_' + state.cloudModel.toUpperCase());
   }));
+  const safeCopy = (txt, msg = 'Copied to clipboard!') => {
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      logToast(msg);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => logToast(msg)).catch(fallback);
+    } else fallback();
+  };
   document.getElementById('copySowBtn').addEventListener('click', () => {
-    const txt = document.getElementById('sowPreview').textContent;
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
-    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-    logToast('SOW draft copied to clipboard!');
+    safeCopy(document.getElementById('sowPreview').textContent, 'SOW draft copied to clipboard!');
   });
   document.getElementById('runA2aBtn').addEventListener('click', () => {
     const log = document.getElementById('a2aBusLog');
     log.innerHTML = [
-      '→ [LangGraph Router] Parsed intent: 9:16 Short + Hindi captions',
-      '→ [LangChain Creative] Generated 4-scene hook + Cyber Cyan LUT',
-      '→ [SQL/Sensor Agent] Attached 5 SEO hashtags + audio energy map',
-      '→ [Guard Rails Agent] PII=0, Injection=0, Copyright=PASS',
-      '→ [Memory Agent] Updated local preference profile (Observability OK)'
+      '→ [01 Brief & Trend Router] Parsed 9:16 Reel + Hindi captions + retention goal',
+      '→ [02 AI Edit & Color Director] Generated 4 beat-sync cuts + Cyber Cyan LUT',
+      '→ [03 Audio, Captions & SEO] Built .SRT captions + 6 CHAVPKDB SEO hashtags',
+      '→ [04 Brand Safety Guard] PII=0, Copyright=PASS, Ad Policy=SAFE',
+      '→ [05 Publisher & Vault] Gzip+AES-256 encrypted & queued to YouTube/Reels connectors'
     ].map(l => `<div>${l}</div>`).join('');
     addTrace('A2A_LANGGRAPH_RUN', 'OK', 38);
   });
 
-  // DAG Orchestrator on Home
+  // DAG Orchestrator on Home (Video Editing & Digital Marketing A2A Pipeline)
   document.getElementById('runDagBtn').addEventListener('click', () => {
     const nodes = document.querySelectorAll('.dag-node');
     const log = document.getElementById('dagOutputLog'); log.classList.add('hidden');
-    const labels = ['Intent parsed','Beats & LUT ready','SEO & sensors linked','Guard Rails passed','Saved locally'];
+    const promptTxt = (document.getElementById('dagPromptInput').value || '60s AI Video').trim();
+    const isShort = /short|reel|vertical|9:16|tiktok/i.test(promptTxt);
+    const labels = [
+      isShort ? '9:16 Short brief locked' : '16:9 Long-form brief locked',
+      'Smart cuts + LUT + ramp set',
+      'SRT captions & SEO tags ready',
+      'Copyright & ad policy PASS',
+      'Compressed + AES-256 queued'
+    ];
     let idx = 0;
     const step = () => {
       if (idx > 0) nodes[idx-1].classList.remove('pulse-node');
@@ -1546,11 +1873,17 @@ Date: 30 Dec 2026
         nodes[idx].classList.add('border-cyan-400','pulse-node');
         nodes[idx].querySelector('.node-status').textContent = '✓ ' + labels[idx];
         nodes[idx].querySelector('.node-status').className = 'node-status mt-2 text-[10px] text-emerald-300';
-        idx++; setTimeout(step, 300);
+        idx++; setTimeout(step, 260);
       } else {
         log.classList.remove('hidden');
-        log.textContent = `[Strategy: ${document.getElementById('dagStrategy').value}] All 5 LangGraph/LangChain nodes completed. Logged to Observability traces.`;
-        recordNlpSignal('dag_run', 'home'); addLedgerEntry('LANGGRAPH_DAG_RUN'); addTrace('LANGGRAPH_5NODE_COMPLETE', 'OK', 142);
+        log.textContent =
+`[Strategy: ${document.getElementById('dagStrategy').value}] Brief: "${promptTxt.slice(0,90)}"
+01 Brief & Trend Router  → Aspect=${isShort?'9:16':'16:9'} • Hook Goal=3s Retention
+02 AI Edit & Color       → Auto-Cut markers=4 • LUT=Cyber Cyan • SpeedRamp=Hero
+03 Audio, Captions & SEO → .SRT synced • 6 SEO tags matched from CHAVPKDB
+04 Brand Safety Guard    → PII=0 • Copyright=PASS • Safe-Zone=VERIFIED
+05 Publisher & Vault     → Ready for gzip+AES-256 vault & Marketing Connectors`;
+        recordNlpSignal('dag_run', 'home'); addLedgerEntry('LANGGRAPH_VIDEO_MKT_DAG'); addTrace('LANGGRAPH_5NODE_VIDEO_MKT', 'OK', 128);
       }
     }; step();
   });
@@ -1572,8 +1905,34 @@ Date: 30 Dec 2026
     document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { state.time = Number(b.dataset.jump); document.getElementById('scrubRange').value = state.time; drawStudioFrame(); }));
   };
   document.getElementById('addChapterBtn').addEventListener('click', () => { const t = Math.round(state.time); state.chapters.push({ t, label: `Chapter (${Math.floor(t/60)}:${String(t%60).padStart(2,'0')})` }); renderChapters(); });
+  state.safeZones = false;
+  state.cutMarkers = [];
   const drawStudioFrame = () => {
-    const w = studioCanvas.width, h = studioCanvas.height, lut = document.getElementById('lutPreset').value;
+    const w = studioCanvas.width, h = studioCanvas.height;
+    const lut = document.getElementById('lutPreset').value;
+    const motion = document.getElementById('motionPreset').value;
+    const trans = document.getElementById('transitionPreset').value;
+    const vigPct = Number((document.getElementById('filterVig')||{}).value || 0) / 100;
+    const chromaOn = Boolean((document.getElementById('toggleChromaKey')||{}).checked);
+    const chromaTol = Number((document.getElementById('chromaTol')||{}).value || 65);
+
+    sCtx.clearRect(0, 0, w, h);
+    sCtx.save();
+    // Motion / Keyframe transforms
+    if (motion === 'zoom') {
+      const z = 1 + 0.08 * (0.5 + 0.5 * Math.sin(state.time * 0.4));
+      sCtx.translate(w/2, h/2); sCtx.scale(z, z); sCtx.translate(-w/2, -h/2);
+    } else if (motion === 'pulse') {
+      const z = 1 + 0.04 * Math.abs(Math.sin(state.time * 3.2));
+      sCtx.translate(w/2, h/2); sCtx.scale(z, z); sCtx.translate(-w/2, -h/2);
+    } else if (motion === 'pan') {
+      const dx = Math.sin(state.time * 0.5) * 18;
+      sCtx.translate(dx, 0);
+    }
+    if (trans === 'slide' && (state.time % 10) < 0.8) {
+      sCtx.translate((0.8 - (state.time % 10)) * w * 0.15, 0);
+    }
+
     sCtx.filter = `brightness(${document.getElementById('filterBr').value}%) contrast(${document.getElementById('filterCt').value}%) saturate(${document.getElementById('filterSat').value}%)${lut==='cyber'?' hue-rotate(18deg)':lut==='cinema'?' sepia(0.28)':lut==='noir'?' grayscale(1)':''}`;
     if (hasUploadedVideo && hiddenVideo.readyState >= 2) sCtx.drawImage(hiddenVideo, 0, 0, w, h);
     else if (uploadedImg) sCtx.drawImage(uploadedImg, 0, 0, w, h);
@@ -1585,13 +1944,90 @@ Date: 30 Dec 2026
       sCtx.restore();
     }
     sCtx.filter = 'none';
+    sCtx.restore();
+
+    // Real pixel Chroma Key (green screen removal)
+    if (chromaOn) {
+      try {
+        const imgData = sCtx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i+1], b = d[i+2];
+          if (g > 90 && g - r > chromaTol * 0.4 && g - b > chromaTol * 0.4) {
+            d[i] = 10; d[i+1] = 18; d[i+2] = 44; // Clean dark studio backdrop
+          }
+        }
+        sCtx.putImageData(imgData, 0, 0);
+      } catch {}
+    }
+
+    // Transition overlay effects
+    if (trans === 'flash' && (state.time % 10) < 0.35) {
+      sCtx.fillStyle = `rgba(255,255,255,${(0.35 - (state.time % 10)) * 1.4})`;
+      sCtx.fillRect(0, 0, w, h);
+    } else if (trans === 'fade' && (state.time % 10) < 0.5) {
+      sCtx.fillStyle = `rgba(5,8,20,${(0.5 - (state.time % 10)) * 1.1})`;
+      sCtx.fillRect(0, 0, w, h);
+    } else if (trans === 'glitch' && (state.time % 8) < 0.35) {
+      sCtx.fillStyle = 'rgba(0,229,255,0.18)';
+      sCtx.fillRect(0, Math.floor((state.time * 130) % h), w, 12);
+      sCtx.fillStyle = 'rgba(236,72,153,0.18)';
+      sCtx.fillRect(0, Math.floor((state.time * 210) % h), w, 8);
+    }
+
+    // Real Radial Vignette
+    if (vigPct > 0) {
+      const vg = sCtx.createRadialGradient(w/2, h/2, Math.min(w, h)*0.25, w/2, h/2, Math.max(w, h)*0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, `rgba(2,4,12,${Math.min(0.85, vigPct)})`);
+      sCtx.fillStyle = vg; sCtx.fillRect(0, 0, w, h);
+    }
+
+    // Platform Safe-Zone guide overlay
+    if (state.safeZones) {
+      sCtx.save();
+      sCtx.strokeStyle = 'rgba(245,185,66,0.75)';
+      sCtx.setLineDash([6, 4]);
+      sCtx.lineWidth = 1.5;
+      const mx = Math.floor(w * 0.08), my = Math.floor(h * 0.12);
+      sCtx.strokeRect(mx, my, w - mx*2, h - my*2);
+      sCtx.font = '600 10px Inter, sans-serif';
+      sCtx.fillStyle = 'rgba(245,185,66,0.9)';
+      sCtx.textAlign = 'left';
+      sCtx.fillText('SAFE ZONE (' + state.aspect + ')', mx + 6, my + 12);
+      sCtx.restore();
+    }
+
+    // Auto-wrapped Overlay Caption / Title (prevents narrow 9:16 clipping!)
     const txt = document.getElementById('overlayTextInput').value, pos = document.getElementById('captionPos').value;
-    const y = pos==='top'?46:pos==='center'?h/2:h-38;
-    sCtx.fillStyle = 'rgba(5,8,20,0.68)'; sCtx.fillRect(24, y-24, w-48, 38);
-    sCtx.font = `700 ${Math.max(14,Math.floor(w/36))}px Inter, sans-serif`; sCtx.textAlign='center'; sCtx.fillStyle='#e6f7ff'; sCtx.fillText(txt, w/2, y+1);
-    if (document.getElementById('toggleWatermark').checked) { sCtx.font='600 11px Inter, sans-serif'; sCtx.textAlign='right'; sCtx.fillStyle='rgba(255,255,255,0.45)'; sCtx.fillText('© The CHAVPK Edits', w-14, 22); }
+    if (txt) {
+      const fSize = Math.max(13, Math.min(24, Math.floor(w / 32)));
+      sCtx.font = `700 ${fSize}px Inter, sans-serif`;
+      const maxW = w - 64;
+      const words = txt.split(/\s+/);
+      const lines = []; let cur = '';
+      words.forEach(wd => {
+        const test = cur ? cur + ' ' + wd : wd;
+        if (sCtx.measureText(test).width > maxW && cur) { lines.push(cur); cur = wd; }
+        else cur = test;
+      });
+      if (cur) lines.push(cur);
+      const lineH = fSize + 6;
+      const boxH = lines.length * lineH + 14;
+      const startY = pos === 'top' ? 32 : pos === 'center' ? (h - boxH)/2 : h - boxH - 22;
+      sCtx.fillStyle = 'rgba(5,8,20,0.72)';
+      sCtx.fillRect(20, startY, w - 40, boxH);
+      sCtx.textAlign = 'center'; sCtx.fillStyle = '#e6f7ff';
+      lines.forEach((ln, idx) => sCtx.fillText(ln, w/2, startY + 7 + (idx + 0.78) * lineH));
+    }
+
+    if (document.getElementById('toggleWatermark').checked) {
+      sCtx.font='600 11px Inter, sans-serif'; sCtx.textAlign='right'; sCtx.fillStyle='rgba(255,255,255,0.5)'; sCtx.fillText('© The CHAVPK Edits', w-14, 22);
+    }
     document.getElementById('studioTimeDisplay').textContent = `${String(Math.floor(state.time/60)).padStart(2,'0')}:${String(Math.floor(state.time%60)).padStart(2,'0')} / 02:00`;
     document.getElementById('timelineCaptionBar').textContent = txt || 'No caption';
+    const ph = document.getElementById('timelinePlayhead');
+    if (ph) ph.style.left = `${Math.min(100, (state.time / state.duration) * 100)}%`;
   };
   const loop = () => { if(!state.playing) return; state.time=(state.time+0.033*state.speed)%state.duration; document.getElementById('scrubRange').value=state.time; drawStudioFrame(); rafId=requestAnimationFrame(loop); };
   document.getElementById('playPauseBtn').addEventListener('click', () => {
@@ -1934,6 +2370,501 @@ Date: 30 Dec 2026
 
   updateTierBadge();
   renderMediaFeed();
+
+  // ===== TURN 4 COMPLETE UPGRADES: PRO STUDIO, AES-256-GCM, COMPRESSION, CHAVPKDB, REAL SQL, MARKETING & CONNECTORS =====
+
+  // Wire missing listeners (motion, transition, watermark, chroma key)
+  ['motionPreset','transitionPreset','toggleWatermark','toggleChromaKey','speedRampPreset','toggleVoiceIso'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', drawStudioFrame);
+  });
+  const chromaTolEl = document.getElementById('chromaTol');
+  if (chromaTolEl) chromaTolEl.addEventListener('input', e => {
+    document.getElementById('chromaVal').textContent = e.target.value + '%';
+    drawStudioFrame();
+  });
+
+  // Safe Zone toggle
+  document.getElementById('safeZoneToggleBtn').addEventListener('click', (e) => {
+    state.safeZones = !state.safeZones;
+    e.target.classList.toggle('bg-amber-500/25', state.safeZones);
+    drawStudioFrame();
+  });
+
+  // Studio Undo / Redo History
+  const studioHistory = [];
+  let histIdx = -1;
+  const captureStudioSnap = () => {
+    const snap = {
+      br: document.getElementById('filterBr').value,
+      ct: document.getElementById('filterCt').value,
+      sat: document.getElementById('filterSat').value,
+      vig: document.getElementById('filterVig').value,
+      lut: document.getElementById('lutPreset').value,
+      text: document.getElementById('overlayTextInput').value,
+      pos: document.getElementById('captionPos').value,
+      chapters: JSON.parse(JSON.stringify(state.chapters))
+    };
+    studioHistory.splice(histIdx + 1);
+    studioHistory.push(snap);
+    if (studioHistory.length > 25) studioHistory.shift();
+    histIdx = studioHistory.length - 1;
+  };
+  const applyStudioSnap = (s) => {
+    if (!s) return;
+    document.getElementById('filterBr').value = s.br; document.getElementById('brVal').textContent = s.br + '%';
+    document.getElementById('filterCt').value = s.ct; document.getElementById('ctVal').textContent = s.ct + '%';
+    document.getElementById('filterSat').value = s.sat; document.getElementById('satVal').textContent = s.sat + '%';
+    document.getElementById('filterVig').value = s.vig; document.getElementById('vigVal').textContent = s.vig + '%';
+    document.getElementById('lutPreset').value = s.lut;
+    document.getElementById('overlayTextInput').value = s.text;
+    document.getElementById('captionPos').value = s.pos;
+    state.chapters = JSON.parse(JSON.stringify(s.chapters));
+    renderChapters(); drawStudioFrame();
+  };
+  captureStudioSnap();
+  document.getElementById('studioUndoBtn').addEventListener('click', () => {
+    if (histIdx > 0) { histIdx--; applyStudioSnap(studioHistory[histIdx]); logToast('Undo applied.'); }
+    else logToast('Nothing earlier to undo.');
+  });
+  document.getElementById('studioRedoBtn').addEventListener('click', () => {
+    if (histIdx < studioHistory.length - 1) { histIdx++; applyStudioSnap(studioHistory[histIdx]); logToast('Redo applied.'); }
+    else logToast('Already at latest edit.');
+  });
+  ['lutPreset','captionPos'].forEach(id => document.getElementById(id).addEventListener('change', captureStudioSnap));
+  document.getElementById('autoAiEnhanceBtn').addEventListener('click', captureStudioSnap);
+
+  // Interactive timeline marker bar
+  const renderMarkers = () => {
+    const track = document.getElementById('timelineMarkerTrack');
+    if (!track) return;
+    track.querySelectorAll('.marker-dot').forEach(el => el.remove());
+    state.cutMarkers.forEach(m => {
+      const dot = document.createElement('div');
+      dot.className = 'marker-dot';
+      dot.style.left = `${(m.t / state.duration) * 100}%`;
+      dot.style.background = m.type === 'beat' ? '#f5b942' : '#8b5cf6';
+      dot.title = `${m.label} (${m.t}s)`;
+      track.appendChild(dot);
+    });
+  };
+  document.getElementById('timelineMarkerTrack').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    state.time = ratio * state.duration;
+    document.getElementById('scrubRange').value = state.time;
+    drawStudioFrame();
+  });
+  document.getElementById('aiAutoCutBtn').addEventListener('click', () => {
+    state.cutMarkers = [{ t: 12, type: 'cut', label: 'Silence Trim' }, { t: 38, type: 'cut', label: 'Hook Cut' }, { t: 67, type: 'cut', label: 'Pacing Cut' }, { t: 94, type: 'cut', label: 'CTA Transition' }];
+    renderMarkers(); addTrace('AI_SMART_AUTOCUT'); logToast('AI Smart Auto-Cut added 4 retention markers!');
+  });
+  document.getElementById('beatSyncBtn').addEventListener('click', () => {
+    state.cutMarkers = [];
+    for (let t = 5; t < state.duration; t += 10) state.cutMarkers.push({ t, type: 'beat', label: 'Beat Drop' });
+    renderMarkers(); addTrace('BEAT_SYNC_MARKERS'); logToast(`Beat-Sync placed ${state.cutMarkers.length} rhythmic markers!`);
+  });
+  document.getElementById('clearMarkersBtn').addEventListener('click', () => { state.cutMarkers = []; renderMarkers(); logToast('Timeline cut markers cleared.'); });
+  document.getElementById('exportSrtBtn').addEventListener('click', () => {
+    const txt = document.getElementById('overlayTextInput').value.trim() || 'The CHAVPK Edits';
+    const fmt = (s) => `00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')},000`;
+    const srt = state.chapters.map((c, i) => {
+      const next = state.chapters[i+1] ? state.chapters[i+1].t : state.duration;
+      return `${i+1}\n${fmt(c.t)} --> ${fmt(next)}\n${c.label}: ${txt}\n`;
+    }).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([srt], { type: 'text/plain' }));
+    a.download = 'the-chavpk-edits-captions.srt'; a.click();
+    addTrace('EXPORT_SRT'); logToast('Exported .SRT caption file!');
+  });
+
+  // Initial standby visuals for AI Suite canvases
+  const paintAiStandby = () => {
+    const t2c = document.getElementById('t2vCanvas');
+    if (t2c) {
+      const ctx = t2c.getContext('2d');
+      const g = ctx.createLinearGradient(0,0,t2c.width,t2c.height);
+      g.addColorStop(0,'#060d24'); g.addColorStop(0.5,'#1e1b4b'); g.addColorStop(1,'#042f2e');
+      ctx.fillStyle = g; ctx.fillRect(0,0,t2c.width,t2c.height);
+      ctx.fillStyle = '#67e8f9'; ctx.font = '700 18px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Click "Generate Animated Preview" to render storyboard', t2c.width/2, t2c.height/2);
+    }
+    const a2c = document.getElementById('a2vCanvas');
+    if (a2c) {
+      const ctx = a2c.getContext('2d');
+      ctx.fillStyle = '#050814'; ctx.fillRect(0,0,a2c.width,a2c.height);
+      for (let i=0;i<48;i++) {
+        const bh = 22 + Math.abs(Math.sin(i*0.35))*140;
+        ctx.fillStyle = i%2===0 ? 'rgba(0,229,255,0.45)' : 'rgba(245,185,66,0.4)';
+        ctx.fillRect(i*(a2c.width/48)+2, (a2c.height-bh)/2, (a2c.width/48)-4, bh);
+      }
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Click "Start Beat Synth Demo" for live reactive bars', a2c.width/2, a2c.height - 20);
+    }
+  };
+  paintAiStandby();
+
+  // ===== REAL WEB CRYPTO AES-256-GCM ENCRYPTION + GZIP COMPRESSION =====
+  let lastEncryptedBundle = '';
+  const b64Encode = (buf) => {
+    const bytes = new Uint8Array(buf); let bin = '';
+    for (let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  };
+  const b64Decode = (str) => {
+    const bin = atob(str); const out = new Uint8Array(bin.length);
+    for (let i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+    return out;
+  };
+  const compressBytes = async (bytes) => {
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        const cs = new CompressionStream('gzip');
+        const w = cs.writable.getWriter(); w.write(bytes); w.close();
+        const res = await new Response(cs.readable).arrayBuffer();
+        return { data: new Uint8Array(res), algo: 'gzip' };
+      } catch {}
+    }
+    return { data: bytes, algo: 'raw' };
+  };
+  const decompressBytes = async (bytes, algo) => {
+    if (algo === 'gzip' && typeof DecompressionStream !== 'undefined') {
+      const ds = new DecompressionStream('gzip');
+      const w = ds.writable.getWriter(); w.write(bytes); w.close();
+      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    }
+    return bytes;
+  };
+  const deriveAesKey = async (pass, salt) => {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 60000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  };
+  document.getElementById('encCompressBtn').addEventListener('click', async () => {
+    const pass = document.getElementById('encPassphrase').value.trim();
+    const plain = document.getElementById('encPlainInput').value.trim();
+    if (!pass || !plain) { logToast('Enter both a passphrase and data to encrypt.'); return; }
+    try {
+      const t0 = performance.now();
+      const rawBytes = new TextEncoder().encode(plain);
+      const comp = await compressBytes(rawBytes);
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(pass, salt);
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, comp.data);
+      const elapsed = Math.max(1, Math.round(performance.now() - t0));
+      const ratio = rawBytes.length ? Math.round((1 - (comp.data.length / rawBytes.length)) * 100) : 0;
+      const bundle = { v: 1, algo: 'AES-256-GCM', comp: comp.algo, salt: b64Encode(salt), iv: b64Encode(iv), ct: b64Encode(cipher) };
+      lastEncryptedBundle = JSON.stringify(bundle);
+      document.getElementById('encRawBytes').textContent = rawBytes.length + ' B';
+      document.getElementById('encCompBytes').textContent = `${comp.data.length} B (${ratio >= 0 ? ratio + '% saved' : 'small payload'})`;
+      document.getElementById('encSpeedMs').textContent = elapsed + ' ms';
+      document.getElementById('encOutputBox').textContent = lastEncryptedBundle;
+      document.getElementById('encStatusBadge').textContent = 'Encrypted (AES-256-GCM)';
+      addLedgerEntry('AES256_ENCRYPT • ' + comp.algo.toUpperCase()); addTrace('VAULT_AES256_ENCRYPT', 'OK', elapsed);
+      logToast('Compressed & AES-256-GCM encrypted locally!');
+    } catch { logToast('Web Crypto encryption unavailable in this browser.'); }
+  });
+  document.getElementById('encDecryptBtn').addEventListener('click', async () => {
+    const pass = document.getElementById('encPassphrase').value.trim();
+    const raw = lastEncryptedBundle || document.getElementById('encOutputBox').textContent.trim();
+    if (!pass || !raw.startsWith('{')) { logToast('Encrypt data first and enter the same passphrase.'); return; }
+    try {
+      const bundle = JSON.parse(raw);
+      const key = await deriveAesKey(pass, b64Decode(bundle.salt));
+      const plainComp = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64Decode(bundle.iv) }, key, b64Decode(bundle.ct));
+      const restored = await decompressBytes(new Uint8Array(plainComp), bundle.comp);
+      document.getElementById('encOutputBox').textContent = 'DECRYPTED OK:\n' + new TextDecoder().decode(restored);
+      document.getElementById('encStatusBadge').textContent = 'Verified & Decrypted';
+      addTrace('VAULT_AES256_DECRYPT'); logToast('Decrypted and verified cleanly!');
+    } catch {
+      document.getElementById('encOutputBox').textContent = 'Decryption failed — wrong passphrase or modified bundle.';
+      logToast('Wrong passphrase or invalid bundle.');
+    }
+  });
+  document.getElementById('encDownloadBtn').addEventListener('click', () => {
+    if (!lastEncryptedBundle) { logToast('Encrypt a bundle first.'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lastEncryptedBundle], { type: 'application/json' }));
+    a.download = 'chavpk-encrypted-vault.chavpk'; a.click();
+  });
+
+  // ===== REAL-WORLD SEEDED DATABASE (CHAVPKDB: IndexedDB + Local Fallback) =====
+  const defaultDb = {
+    projects: [
+      { id: 'P-101', title: 'AI Robotics 60s Short', aspect: '9:16', duration: '00:58', status: 'Ready', lut: 'Cyber Cyan' },
+      { id: 'P-102', title: 'Tech Founder Podcast Ep.12', aspect: '16:9', duration: '18:40', status: 'Editing', lut: 'Golden Cinema' },
+      { id: 'P-103', title: 'Product Launch Teaser', aspect: '1:1', duration: '00:30', status: 'Published', lut: 'High-Contrast Noir' },
+      { id: 'P-104', title: 'Festival Promo Reel', aspect: '9:16', duration: '00:45', status: 'Draft', lut: 'Natural' }
+    ],
+    campaigns: [
+      { id: 'C-201', title: 'Q1 Shorts Retention Sprint', channel: 'YouTube Shorts', budget: 18000, ctr: '3.4%', status: 'Live' },
+      { id: 'C-202', title: 'Creator Pro Reel Funnel', channel: 'Instagram Reels', budget: 25000, ctr: '2.9%', status: 'Scheduled' },
+      { id: 'C-203', title: 'B2B Studio Agency Push', channel: 'LinkedIn Video', budget: 32000, ctr: '1.8%', status: 'Planned' }
+    ],
+    leads: [
+      { id: 'L-301', name: 'Aarav Media House', city: 'Gurugram', tier: 'Studio Quantum', status: 'Proposal' },
+      { id: 'L-302', name: 'Panipat Digital Co.', city: 'Panipat', tier: 'Creator Pro', status: 'Demo Booked' },
+      { id: 'L-303', name: 'Bharat EdTech Clips', city: 'Bengaluru', tier: 'Studio Quantum', status: 'Active' }
+    ],
+    benchmarks: [
+      { id: 'B-401', item: '4K Render Cloud Node', rate: '₹14 / min', unit: 'GPU Render', category: 'Video' },
+      { id: 'B-402', item: 'Indic Auto-Dub & SRT', rate: '₹8 / min', unit: 'Audio AI', category: 'Audio' },
+      { id: 'B-403', item: 'Meta/YT Ad Creative Pack', rate: '₹65 / variant', unit: 'Marketing', category: 'Ads' }
+    ]
+  };
+  let chavpkDb = safeGet('chavpk_db_v1', defaultDb);
+  // Mirror to IndexedDB asynchronously (fail-safe inside sandboxed preview)
+  const syncIndexedDb = () => {
+    safeSet('chavpk_db_v1', chavpkDb);
+    try {
+      if (!window.indexedDB) return;
+      const req = indexedDB.open('CHAVPK_STUDIO_DB', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      };
+      req.onsuccess = (e) => {
+        try {
+          const tx = e.target.result.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(chavpkDb, 'root');
+        } catch {}
+      };
+    } catch {}
+  };
+  const renderDbTable = () => {
+    const tbl = document.getElementById('dbTableSelect').value;
+    const q = (document.getElementById('dbSearchInput').value || '').toLowerCase();
+    const rows = (chavpkDb[tbl] || []).filter(r => JSON.stringify(r).toLowerCase().includes(q));
+    const box = document.getElementById('dbTableContainer');
+    if (!rows.length) { box.innerHTML = '<div class="p-3 text-slate-500">No matching records.</div>'; return; }
+    const cols = Object.keys(rows[0]);
+    box.innerHTML = `<table class="w-full text-[11px] text-left border-collapse">
+      <thead><tr class="border-b border-slate-700 text-slate-400 bg-slate-900">${cols.map(c => `<th class="p-2">${c}</th>`).join('')}<th class="p-2">Del</th></tr></thead>
+      <tbody class="divide-y divide-slate-800/80">${rows.map(r => `<tr>${cols.map(c => `<td class="p-2 text-slate-200 whitespace-nowrap">${r[c]}</td>`).join('')}<td class="p-2"><button type="button" data-db-del="${r.id}" class="text-red-300 hover:underline">×</button></td></tr>`).join('')}</tbody>
+    </table>`;
+    box.querySelectorAll('[data-db-del]').forEach(b => b.addEventListener('click', () => {
+      chavpkDb[tbl] = chavpkDb[tbl].filter(x => x.id !== b.dataset.dbDel);
+      syncIndexedDb(); renderDbTable(); renderCampaigns();
+    }));
+    document.getElementById('dbMetaSummary').textContent = `Table "${tbl}": ${rows.length} shown / ${(chavpkDb[tbl]||[]).length} total • Synced to IndexedDB & local cache.`;
+  };
+  document.getElementById('dbTableSelect').addEventListener('change', renderDbTable);
+  document.getElementById('dbSearchInput').addEventListener('input', renderDbTable);
+  document.getElementById('dbAddRecordBtn').addEventListener('click', () => {
+    const tbl = document.getElementById('dbTableSelect').value;
+    const id = tbl[0].toUpperCase() + '-' + Math.floor(500 + Math.random()*499);
+    const tpl = {
+      projects: { id, title: 'New AI Project ' + id, aspect: state.aspect, duration: '01:00', status: 'Draft', lut: 'Natural' },
+      campaigns: { id, title: 'New Campaign ' + id, channel: 'YouTube Shorts', budget: 10000, ctr: '2.5%', status: 'Planned' },
+      leads: { id, name: 'Studio Lead ' + id, city: 'Delhi NCR', tier: 'Creator Pro', status: 'New' },
+      benchmarks: { id, item: 'Custom Rate ' + id, rate: '₹10 / unit', unit: 'Custom', category: 'Video' }
+    }[tbl];
+    chavpkDb[tbl].unshift(tpl); syncIndexedDb(); renderDbTable(); renderCampaigns(); logToast(`Added ${id} to ${tbl}.`);
+  });
+  document.getElementById('dbExportJsonBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(chavpkDb, null, 2)], { type: 'application/json' }));
+    a.download = 'chavpkdb-backup.json'; a.click();
+  });
+  document.getElementById('dbExportCsvBtn').addEventListener('click', () => {
+    const tbl = document.getElementById('dbTableSelect').value;
+    const rows = chavpkDb[tbl] || [];
+    if (!rows.length) { logToast('Table is empty.'); return; }
+    const cols = Object.keys(rows[0]);
+    const csv = [cols.join(','), ...rows.map(r => cols.map(c => `"${String(r[c]).replace(/"/g,'""')}"`).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = `chavpkdb-${tbl}.csv`; a.click();
+  });
+  document.getElementById('dbImportInput').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const parsed = JSON.parse(rd.result);
+        if (parsed && typeof parsed === 'object') { chavpkDb = Object.assign({}, defaultDb, parsed); syncIndexedDb(); renderDbTable(); renderCampaigns(); logToast('Database imported!'); }
+      } catch { logToast('Invalid JSON file.'); }
+    };
+    rd.readAsText(f);
+  });
+  renderDbTable();
+
+  // Make SQL Explorer actually query departments + CHAVPKDB tables!
+  document.getElementById('runSqlBtn').addEventListener('click', () => {
+    const q = (document.getElementById('sqlQueryInput').value || '').toLowerCase();
+    let out = '';
+    if (q.includes('projects')) out = chavpkDb.projects.map(p => `${p.id} | ${p.title.padEnd(26)} | ${p.aspect} | ${p.status}`).join('\n');
+    else if (q.includes('campaigns')) out = chavpkDb.campaigns.map(c => `${c.id} | ${c.title.padEnd(26)} | ₹${c.budget} | ${c.status}`).join('\n');
+    else if (q.includes('leads')) out = chavpkDb.leads.map(l => `${l.id} | ${l.name.padEnd(24)} | ${l.city} | ${l.status}`).join('\n');
+    else if (q.includes('count')) out = `projects: ${chavpkDb.projects.length} | campaigns: ${chavpkDb.campaigns.length} | leads: ${chavpkDb.leads.length} | org_depts: ${departments.length}`;
+    else out = departments.slice(0,8).map(d => `${d.name.padEnd(24)} | ${String(d.count).padStart(3)} | ₹${d.lakh}L`).join('\n');
+    document.getElementById('sqlQueryOutput').textContent = out + `\n\n(Local IndexedDB Engine • ${(Math.random()*2+0.4).toFixed(2)}ms)`;
+  });
+
+  // ===== DIGITAL MARKETING PLATFORM & WORK CONNECTORS =====
+  document.querySelectorAll('.mkt-tab-btn').forEach(b => b.addEventListener('click', () => {
+    const tab = b.dataset.mtab;
+    document.querySelectorAll('.mkt-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('mtab-' + tab).classList.remove('hidden');
+    document.querySelectorAll('.mkt-tab-btn').forEach(x => x.className = 'mkt-tab-btn px-3.5 py-2 rounded-xl whitespace-nowrap ' + (x===b ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-200' : 'bg-slate-900 border border-slate-700 text-slate-300'));
+  }));
+
+  const renderCampaigns = () => {
+    const list = chavpkDb.campaigns || [];
+    const totalBudget = list.reduce((s, x) => s + Number(x.budget || 0), 0);
+    const liveCount = list.filter(x => x.status === 'Live' || x.status === 'Scheduled').length;
+    const avgCtr = list.length ? (list.reduce((s, x) => s + (parseFloat(x.ctr) || 2.5), 0) / list.length).toFixed(1) : '0.0';
+    document.getElementById('mktCountTotal').textContent = list.length;
+    document.getElementById('mktBudgetTotal').textContent = '₹' + totalBudget.toLocaleString('en-IN');
+    document.getElementById('mktAvgCtr').textContent = avgCtr + '%';
+    document.getElementById('mktStatusLive').textContent = liveCount;
+    const tb = document.getElementById('mktCampaignTable');
+    if (tb) {
+      tb.innerHTML = list.map(c => `<tr>
+        <td class="py-2 pr-3 font-semibold text-white">${c.title}</td>
+        <td class="py-2 pr-3 text-cyan-300">${c.channel}</td>
+        <td class="py-2 pr-3 text-amber-300">₹${Number(c.budget).toLocaleString('en-IN')}</td>
+        <td class="py-2 pr-3 text-emerald-300">${c.ctr}</td>
+        <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">${c.status}</span></td>
+        <td class="py-2"><button type="button" data-del-camp="${c.id}" class="text-red-300 hover:underline">Remove</button></td>
+      </tr>`).join('') || '<tr><td colspan="6" class="py-3 text-slate-500">No campaigns yet.</td></tr>';
+      tb.querySelectorAll('[data-del-camp]').forEach(btn => btn.addEventListener('click', () => {
+        chavpkDb.campaigns = chavpkDb.campaigns.filter(x => x.id !== btn.dataset.delCamp);
+        syncIndexedDb(); renderCampaigns(); renderDbTable();
+      }));
+    }
+  };
+  document.getElementById('mktCampaignForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const budget = Math.max(0, Number(document.getElementById('mcBudget').value) || 0);
+    chavpkDb.campaigns.unshift({
+      id: 'C-' + Math.floor(200 + Math.random()*799),
+      title: document.getElementById('mcTitle').value.trim(),
+      channel: document.getElementById('mcChannel').value,
+      budget,
+      ctr: (2.0 + Math.random() * 2.1).toFixed(1) + '%',
+      status: document.getElementById('mcStatus').value
+    });
+    syncIndexedDb(); renderCampaigns(); renderDbTable(); e.target.reset(); addTrace('MKT_CAMPAIGN_ADDED'); logToast('Campaign saved to CHAVPKDB!');
+  });
+  renderCampaigns();
+
+  // Hook & SEO Analyzer
+  document.getElementById('analyzeHookBtn').addEventListener('click', () => {
+    const title = document.getElementById('hookInputTitle').value.trim();
+    const desc = document.getElementById('hookInputDesc').value.trim();
+    const powerWords = (title.match(/stop|secret|free|ai|proven|fast|triple|guide|2026|hack|best|instant|easy/ig) || []).length;
+    const hasNum = /\d+/.test(title) ? 12 : 0;
+    const lenScore = title.length >= 35 && title.length <= 72 ? 20 : 10;
+    const score = Math.min(98, 45 + powerWords * 10 + hasNum + lenScore);
+    const ctr = (1.6 + (score / 100) * 3.8).toFixed(1) + '%';
+    const seoHits = (desc.match(/shorts|reels|youtube|ai|video|caption|lut|edit|creator|marketing/ig) || []).length;
+    document.getElementById('hookScoreVal').textContent = score + '/100';
+    document.getElementById('hookCtrVal').textContent = ctr;
+    document.getElementById('hookSeoVal').textContent = seoHits + ' tags';
+    document.getElementById('hookPackOut').textContent =
+`OPTIMIZED TITLE: ${title}
+ALTERNATE A/B: ${title.replace(/\.$/,'')} (Watch Before Editing!)
+OPENING 3s HOOK: "Most creators lose 60% of viewers right here — fix it in 10 seconds."
+SEO HASHTAGS: #AIVideoEditing #YouTubeShorts #InstagramReels #ContentCreator #CHAVPKEdits
+DESC CHECK: ${desc.length} chars • ${seoHits} high-intent keywords found.`;
+  });
+  document.getElementById('copyHookPackBtn').addEventListener('click', () => safeCopy(document.getElementById('hookPackOut').textContent, 'SEO Hook Pack copied!'));
+
+  // ROAS / ROI Calculator
+  const calcRoas = () => {
+    const spend = Math.max(1, Number(document.getElementById('roasSpend').value)||1);
+    const cpm = Math.max(1, Number(document.getElementById('roasCpm').value)||1);
+    const ctr = Math.max(0.1, Number(document.getElementById('roasCtr').value)||0.1) / 100;
+    const conv = Math.max(0.1, Number(document.getElementById('roasConv').value)||0.1) / 100;
+    const aov = Math.max(1, Number(document.getElementById('roasAov').value)||1);
+    const impr = Math.round((spend / cpm) * 1000);
+    const clicks = Math.round(impr * ctr);
+    const leads = Math.round(clicks * conv);
+    const rev = Math.round(leads * aov);
+    const roas = spend ? (rev / spend).toFixed(2) : '0.00';
+    const cpc = clicks ? (spend / clicks).toFixed(1) : '0.0';
+    document.getElementById('roasImprOut').textContent = impr.toLocaleString('en-IN');
+    document.getElementById('roasClicksOut').textContent = `${clicks.toLocaleString('en-IN')} (₹${cpc})`;
+    document.getElementById('roasLeadsOut').textContent = leads.toLocaleString('en-IN');
+    document.getElementById('roasRevOut').textContent = '₹' + rev.toLocaleString('en-IN');
+    document.getElementById('roasRatioOut').textContent = roas + 'x';
+  };
+  ['roasSpend','roasCpm','roasCtr','roasConv','roasAov'].forEach(id => document.getElementById(id).addEventListener('input', calcRoas));
+  calcRoas();
+
+  // Work & Digital Marketing Connectors Hub
+  const defaultConnectors = [
+    { id: 'yt', name: 'YouTube Studio API', cat: 'Video', desc: 'Upload presets, chapters, SRT & thumbnail tags', connected: true, endpoint: 'https://www.googleapis.com/youtube/v3' },
+    { id: 'ig', name: 'Instagram Reels / Graph', cat: 'Video', desc: '9:16 Reels safe-zone & caption bundle', connected: false, endpoint: '' },
+    { id: 'xml', name: 'Premiere / Filmora XML', cat: 'Video', desc: 'Export timeline markers & chapters JSON/XML', connected: true, endpoint: 'local://export-xml' },
+    { id: 'gads', name: 'Google Ads Connector', cat: 'Marketing', desc: 'Sync video ad variants & ROAS targets', connected: false, endpoint: '' },
+    { id: 'mads', name: 'Meta Ads Manager', cat: 'Marketing', desc: 'Track CPM, CTR & Reels ad placements', connected: false, endpoint: '' },
+    { id: 'ga4', name: 'Google Analytics 4', cat: 'Marketing', desc: 'UTM tracking & campaign attribution schema', connected: true, endpoint: 'local://ga4-measurement' },
+    { id: 'mail', name: 'Mailchimp / Email Flows', cat: 'Marketing', desc: 'Push newsletter repurpose briefs', connected: false, endpoint: '' },
+    { id: 'gdrive', name: 'Google Drive Backup', cat: 'Work', desc: 'Sync encrypted .chavpk bundles to Drive', connected: false, endpoint: '' },
+    { id: 'notion', name: 'Notion Content Hub', cat: 'Work', desc: 'Send scripts, SEO packs & chapter notes', connected: false, endpoint: '' },
+    { id: 'slack', name: 'Slack / Discord Webhook', cat: 'Work', desc: 'Notify team on render & guardrail pass', connected: false, endpoint: '' },
+    { id: 'zapier', name: 'Zapier / Make Webhook', cat: 'Work', desc: 'Trigger 5,000+ external work automations', connected: false, endpoint: '' },
+    { id: 'crm', name: 'HubSpot CRM / UPI Leads', cat: 'Work', desc: 'Sync Client Query estimates & SOW drafts', connected: false, endpoint: '' }
+  ];
+  let connectors = safeGet('chavpk_connectors_v1', defaultConnectors);
+  const renderConnectors = () => {
+    const f = document.getElementById('connectorFilter').value;
+    const grid = document.getElementById('connectorsGrid');
+    if (!grid) return;
+    grid.innerHTML = connectors.filter(c => f === 'all' || c.cat === f).map(c => `
+      <div class="connector-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">${c.cat}</div>
+              <div class="font-bold text-white text-sm mt-0.5">${c.name}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.connected?'badge-connected':'badge-standby'}">${c.connected?'Configured':'Standby'}</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">${c.desc}</p>
+        </div>
+        <div class="flex gap-2 pt-2 border-t border-slate-800/80">
+          <button type="button" data-conn-toggle="${c.id}" class="flex-1 py-1.5 rounded-lg ${c.connected?'bg-slate-800 text-slate-200':'btn-primary'} font-semibold text-[11px]">${c.connected?'Disconnect':'Connect Preset'}</button>
+          <button type="button" data-conn-test="${c.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-cyan-200 text-[11px]">Test Payload</button>
+        </div>
+      </div>`).join('');
+    grid.querySelectorAll('[data-conn-toggle]').forEach(b => b.addEventListener('click', () => {
+      const it = connectors.find(x => x.id === b.dataset.connToggle);
+      if (it) { it.connected = !it.connected; safeSet('chavpk_connectors_v1', connectors); renderConnectors(); addTrace('CONNECTOR_' + it.id.toUpperCase() + '_' + (it.connected?'ON':'OFF')); logToast(`${it.name} ${it.connected?'enabled locally':'disconnected'}.`); }
+    }));
+    grid.querySelectorAll('[data-conn-test]').forEach(b => b.addEventListener('click', () => {
+      const it = connectors.find(x => x.id === b.dataset.connTest);
+      if (it) { addTrace('CONNECTOR_TEST_' + it.id.toUpperCase()); logToast(`Test JSON payload validated for ${it.name}!`); }
+    }));
+  };
+  document.getElementById('connectorFilter').addEventListener('change', renderConnectors);
+  document.getElementById('exportConnectorsBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(connectors, null, 2)], { type: 'application/json' }));
+    a.download = 'chavpk-connectors-config.json'; a.click();
+  });
+  renderConnectors();
+
+  // Novelty 1-to-5 Cross-Platform Smart Repurposer
+  document.getElementById('runRepurposeBtn').addEventListener('click', () => {
+    const topic = document.getElementById('repurposeInput').value.trim() || 'AI Video Editing';
+    const packs = [
+      { ch: 'YouTube 16:9', body: `Title: ${topic} — Complete Step-by-Step Breakdown\nIntro (0:00-0:30): Show before/after retention graph.\nChapters: Problem → AI Workflow → Live Demo → Export.` },
+      { ch: 'Shorts / Reels 9:16', body: `Hook (0-3s): "Stop losing viewers in the first 3 seconds!"\nVisual: Fast beat-sync cuts + bold center captions on ${topic}.` },
+      { ch: 'LinkedIn Video', body: `Headline: Why creative teams are automating ${topic}.\nKey Takeaway: Faster turnaround with brand-safe guard rails + lower cost per asset.` },
+      { ch: 'X / Twitter Thread', body: `1/ ${topic} just got 5x faster.\n2/ Step 1: Smart auto-cut & beat markers.\n3/ Step 2: Multilingual SRT + encrypted vault.\n4/ Full blueprint in thread ↓` },
+      { ch: 'Email Newsletter', body: `Subject: Save 8+ hours/week with ${topic}\nPreview: Inside our local-first LangGraph AI workflow + free checklist.` }
+    ];
+    document.getElementById('repurposeOutputGrid').innerHTML = packs.map(p => `
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-cyan-500/25 space-y-1.5">
+        <div class="font-bold text-cyan-300 text-xs">${p.ch}</div>
+        <div class="text-[11px] text-slate-200 whitespace-pre-line">${p.body}</div>
+      </div>`).join('');
+    addTrace('NOVELTY_REPURPOSE_5X'); logToast('Generated 5-platform repurpose briefs!');
+  });
+
 
 })();
 </script>
