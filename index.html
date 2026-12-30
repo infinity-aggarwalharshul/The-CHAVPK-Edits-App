@@ -461,7 +461,19 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="evalNoveltyBtn" type="button" class="btn-gold px-4 py-2 rounded-lg font-bold">⚡ Run NovaPulse Agentic Research</button>
             <button id="scholarLiveBrowseBtn" type="button" class="px-3 py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-semibold">🌐 Live Browse Papers &amp; Web</button>
-            <button id="exportResearchBriefBtn" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-200 font-semibold">Export Brief (.md)</button>
+            <div class="inline-flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-amber-400/40">
+              <select id="researchExportFmt" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-200 font-semibold">
+                <option value="pdf">PDF Report (.pdf)</option>
+                <option value="doc">Word Document (.doc)</option>
+                <option value="md">Markdown (.md)</option>
+                <option value="txt">Plain Text (.txt)</option>
+                <option value="json">Structured JSON (.json)</option>
+                <option value="csv">Spreadsheet CSV (.csv)</option>
+                <option value="bib">BibTeX Citations (.bib)</option>
+              </select>
+              <button id="exportResearchBriefBtn" type="button" class="px-3 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/50 text-amber-100 font-bold">💾 Save File</button>
+            </div>
+            <span id="researchTierExportBadge" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[10px] font-semibold">Freemium Export Ready</span>
             <a id="scholarExtLink" href="https://scholar.google.com/scholar?q=LangGraph+AI+video+editing" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">Google Scholar ↗</a>
             <a id="patentExtLink" href="https://patents.google.com/?q=AI+video+editing+watermark" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-200 font-semibold">Google Patents ↗</a>
           </div>
@@ -591,7 +603,7 @@
             <div class="space-y-2">
               <div class="font-bold text-white text-sm">Free Starter</div>
               <div id="priceTierFree" class="text-2xl font-extrabold text-cyan-300">₹0<span class="text-xs text-slate-400">/mo</span></div>
-              <ul class="space-y-1 text-slate-300"><li>• Canvas Video Editor</li><li>• LangGraph 3-Node</li><li>• Thumbnail Designer</li><li>• Offline Local Vault</li></ul>
+              <ul class="space-y-1 text-slate-300"><li>• Canvas Video Editor</li><li>• LangGraph 3-Node</li><li>• Thumbnail Designer</li><li>• Offline Local Vault</li><li>• Save Files: TXT, MD &amp; PNG</li></ul>
             </div>
             <button type="button" data-plan="Free Starter" data-inr="0" class="select-plan-btn w-full py-2 rounded-lg border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/15 font-semibold">Activate Free</button>
           </div>
@@ -599,7 +611,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between"><span class="font-bold text-cyan-200 text-sm">Creator Pro</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-bold">Popular</span></div>
               <div id="priceTierPro" class="text-2xl font-extrabold text-white">₹499<span class="text-xs text-slate-400">/mo</span></div>
-              <ul class="space-y-1 text-slate-200"><li>• Full 5-Node A2A Graph</li><li>• Long-Duration Chapters</li><li>• Text/Audio-to-Video AI</li><li>• Multi-Lang Transcripts &amp; No Watermark</li></ul>
+              <ul class="space-y-1 text-slate-200"><li>• Full 5-Node A2A Graph</li><li>• Long-Duration Chapters</li><li>• Text/Audio-to-Video AI</li><li>• Multi-Lang Transcripts &amp; No Watermark</li><li>• Scholar &amp; AI Suite Export: PDF, Word, BibTeX, CSV, JSON, WebM</li></ul>
             </div>
             <button type="button" data-plan="Creator Pro" data-inr="499" class="select-plan-btn btn-primary w-full py-2 rounded-lg font-bold">Select Pro</button>
           </div>
@@ -607,9 +619,27 @@
             <div class="space-y-2">
               <div class="font-bold text-amber-200 text-sm">Studio Quantum</div>
               <div id="priceTierQuantum" class="text-2xl font-extrabold text-amber-300">₹1,999<span class="text-xs text-slate-400">/mo</span></div>
-              <ul class="space-y-1 text-slate-300"><li>• AI Guard Rails Suite</li><li>• Private Cloud DB Model</li><li>• Full Observability Logs</li><li>• 24/7 Live AI Concierge + BMS</li></ul>
+              <ul class="space-y-1 text-slate-300"><li>• AI Guard Rails Suite</li><li>• Private Cloud DB Model</li><li>• Full Observability Logs</li><li>• 24/7 Live AI Concierge + BMS</li><li>• Batch Suite Export + Branded PDF &amp; AES-256 Vault</li></ul>
             </div>
             <button type="button" data-plan="Studio Quantum" data-inr="1999" class="select-plan-btn btn-gold w-full py-2 rounded-lg font-bold">Select Quantum</button>
+          </div>
+        </div>
+
+        <!-- Research Lab & AI Suite Multi-Format Export Matrix -->
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/25 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-cyan-200">Included Save &amp; Export Formats (Research Lab + Multimodal AI Suite)</h4>
+            <span class="text-[10px] text-emerald-300 font-semibold">All formats active for interactive testing</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-1.5 pr-3">Export Format</th><th class="py-1.5 pr-3">Free Starter</th><th class="py-1.5 pr-3">Creator Pro</th><th class="py-1.5">Studio Quantum</th></tr></thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-200">
+                <tr><td class="py-1.5 pr-3 font-medium">Plain Text (.txt), Markdown (.md), PNG</td><td class="py-1.5 pr-3 text-emerald-300">✓ Included</td><td class="py-1.5 pr-3 text-emerald-300">✓ Included</td><td class="py-1.5 text-emerald-300">✓ Included</td></tr>
+                <tr><td class="py-1.5 pr-3 font-medium">Research Lab PDF (.pdf), Word (.doc), BibTeX (.bib)</td><td class="py-1.5 pr-3 text-amber-300">Preview</td><td class="py-1.5 pr-3 text-emerald-300">✓ Unlimited</td><td class="py-1.5 text-emerald-300">✓ Branded PDF</td></tr>
+                <tr><td class="py-1.5 pr-3 font-medium">AI Suite SRT, JSON, CSV, JPG, WebP &amp; WebM Clips</td><td class="py-1.5 pr-3 text-amber-300">Standard</td><td class="py-1.5 pr-3 text-emerald-300">✓ Full Suite</td><td class="py-1.5 text-emerald-300">✓ Batch + AES-256</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -1051,9 +1081,15 @@ async def run_langgraph_pipeline(job: VideoJob):
 
   <!-- 3. AI CREATION SUITE -->
   <section id="sec-aisuite" class="app-section hidden pt-6 space-y-5">
-    <div>
-      <h2 class="text-2xl font-extrabold text-white">Multimodal AI Creation Suite &amp; Device Sensors</h2>
-      <p class="text-xs text-slate-400">Thumbnails, Text-to-Video, Video-to-Text &amp; Multilingual Translation, Audio-to-Video, Image Scan, and Mic/Camera/GPS access.</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Multimodal AI Creation Suite &amp; Device Sensors</h2>
+        <p class="text-xs text-slate-400">Thumbnails, Text-to-Video, Video-to-Text &amp; Multilingual Translation, Audio-to-Video, Image Scan, and Mic/Camera/GPS access — with multi-format save/export.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button id="aiSaveAllJsonBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-200 font-semibold">💾 Save All Suite Data (.json)</button>
+        <button id="aiSaveAllPdfBtn" type="button" class="btn-gold px-3 py-1.5 rounded-lg font-bold">📄 Save Suite Report (.pdf)</button>
+      </div>
     </div>
     <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-semibold">
       <button type="button" data-aitab="thumb" class="ai-tab-btn px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 whitespace-nowrap">Thumbnail Designer</button>
@@ -1071,7 +1107,16 @@ async def run_langgraph_pipeline(job: VideoJob):
         <select id="thumbTheme" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700"><option value="cyber">Cyber Cyan &amp; Obsidian</option><option value="gold">Royal Gold &amp; Crimson</option><option value="emerald">Emerald Quantum</option></select>
         <div class="flex gap-2">
           <button id="renderThumbBtn" type="button" class="btn-primary flex-1 py-2 rounded-lg font-semibold">Render Thumbnail</button>
-          <button id="downloadThumbBtn" type="button" class="btn-gold px-4 py-2 rounded-lg">PNG</button>
+          <button id="downloadThumbBtn" type="button" class="btn-gold px-4 py-2 rounded-lg font-semibold">PNG</button>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <select id="thumbFormatSelect" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-200">
+            <option value="png">PNG (Lossless)</option>
+            <option value="jpeg">JPG (Small Size)</option>
+            <option value="webp">WebP (Web Fast)</option>
+            <option value="pdf">PDF (Print Brief)</option>
+          </select>
+          <button id="saveThumbFileBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-semibold">💾 Save File</button>
         </div>
       </div>
       <div class="lg:col-span-8 flex items-center justify-center bg-slate-950 rounded-xl p-3 border border-slate-800">
@@ -1085,6 +1130,11 @@ async def run_langgraph_pipeline(job: VideoJob):
         <textarea id="t2vPrompt" rows="3" class="w-full p-3 rounded-lg bg-slate-950 border border-slate-700 text-white">Sacred golden geometric cosmos rotating over futuristic Himalayan peaks with neon cyan aurora light trails</textarea>
         <select id="t2vStyle" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700"><option value="cosmos">Quantum Sacred Cosmos</option><option value="matrix">Cyber Neural Matrix</option><option value="solar">Golden Sunset Waves</option></select>
         <button id="generateT2vBtn" type="button" class="btn-primary w-full py-2 rounded-lg font-semibold">Generate Animated Preview</button>
+        <div class="flex flex-wrap gap-2">
+          <button id="saveT2vPngBtn" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/35 text-cyan-200 font-semibold">💾 Frame PNG</button>
+          <button id="saveT2vWebmBtn" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-semibold">🎥 Record 3s WebM</button>
+          <button id="saveT2vPromptBtn" type="button" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-amber-200 font-semibold">Save Prompt Brief (.md / .txt)</button>
+        </div>
         <div id="t2vStatus" class="text-[11px] text-emerald-300"></div>
       </div>
       <div class="lg:col-span-7 flex items-center justify-center bg-slate-950 rounded-xl p-3 border border-slate-800">
@@ -1105,7 +1155,15 @@ async def run_langgraph_pipeline(job: VideoJob):
         <select id="translateLang" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700">
           <option value="hi">Hindi (हिन्दी)</option><option value="sa">Sanskrit (संस्कृतम्)</option><option value="ta">Tamil (தமிழ்)</option><option value="es">Spanish (Español)</option><option value="fr">French (Français)</option><option value="ja">Japanese (日本語)</option>
         </select>
-        <button id="translateBtn" type="button" class="btn-gold px-4 py-2 rounded-lg">Translate Script</button>
+        <button id="translateBtn" type="button" class="btn-gold px-4 py-2 rounded-lg font-semibold">Translate Script</button>
+        <select id="v2tExportFmt" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-emerald-500/40 text-emerald-200">
+          <option value="txt">TXT</option>
+          <option value="srt">SRT Captions</option>
+          <option value="md">Markdown (.md)</option>
+          <option value="json">JSON</option>
+          <option value="pdf">PDF Document</option>
+        </select>
+        <button id="saveV2tFileBtn" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-semibold">💾 Save File</button>
       </div>
       <div id="translateOutput" class="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 text-sm text-cyan-200">Select a language and click Translate Script.</div>
     </div>
@@ -1116,6 +1174,8 @@ async def run_langgraph_pipeline(job: VideoJob):
         <div class="flex gap-2">
           <button id="startA2vDemoBtn" type="button" class="btn-primary px-3 py-1.5 rounded-lg font-semibold">Start Beat Synth Demo</button>
           <button id="stopA2vBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">Stop</button>
+          <button id="saveA2vPngBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/45 text-cyan-200 font-semibold">💾 Save PNG</button>
+          <button id="saveA2vWebmBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-400/45 text-emerald-200 font-semibold">🎥 Record 3s WebM</button>
         </div>
       </div>
       <canvas id="a2vCanvas" width="800" height="320" class="w-full rounded-xl bg-slate-950 border border-cyan-500/20"></canvas>
@@ -1127,6 +1187,11 @@ async def run_langgraph_pipeline(job: VideoJob):
         <input id="lensFileInput" type="file" accept="image/*" class="block w-full text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-200">
         <canvas id="lensCanvas" width="420" height="220" class="w-full rounded-xl bg-slate-950 border border-slate-800"></canvas>
         <div id="lensOutput" class="p-3 rounded-lg bg-slate-950 border border-cyan-500/25 text-slate-200">Upload any image to extract dominant color palette, aspect ratio, and SEO tags.</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="saveLensPngBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-200 font-semibold">💾 Save Scan PNG</button>
+          <button id="saveLensPdfBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">📄 Save Report PDF</button>
+          <button id="saveLensJsonBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-200 font-semibold">JSON</button>
+        </div>
       </div>
       <div class="space-y-3">
         <h3 class="font-bold text-white text-base">Device Hardware Access (Camera / GPS)</h3>
@@ -1136,6 +1201,10 @@ async def run_langgraph_pipeline(job: VideoJob):
         </div>
         <video id="camPreview" autoplay muted playsinline class="w-full h-44 bg-slate-950 rounded-xl border border-slate-800 object-cover"></video>
         <div id="sensorStatus" class="p-3 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300">Sensors stand by — click buttons to request permission.</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="saveCamSnapBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">📸 Save Camera Snapshot</button>
+          <button id="saveSensorLogBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-400/45 text-emerald-200 font-semibold">💾 Save Sensor/GPS Log</button>
+        </div>
       </div>
     </div>
   </section>
@@ -3747,6 +3816,319 @@ Governing Jurisdiction: ${law}
   });
 
   renderMediaFeed();
+
+  // ===== v8.0 MULTI-FORMAT SAVE ENGINE (NATIVE PDF 1.4, WORD .DOC, BIBTEX, CSV, JSON, SRT, MD, TXT, PNG/JPG/WEBP, WEBM) =====
+  let lastScholarSources = [];
+  let lastScholarMeta = { idea: '', mode: 'turbo', orig: 0, impact: 0, def: 0, mkt: 0 };
+
+  // Capture latest live scholar results cleanly via MutationObserver-free helper hook
+  const origEvalBtn = document.getElementById('evalNoveltyBtn');
+  if (origEvalBtn) {
+    origEvalBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        const idea = (document.getElementById('scholarIdeaInput').value || '').trim();
+        lastScholarMeta.idea = idea;
+        lastScholarMeta.mode = typeof scholarMode !== 'undefined' ? scholarMode : 'turbo';
+        const cards = document.querySelectorAll('#scholarLiveResults a');
+        lastScholarSources = Array.from(cards).map(a => ({
+          title: (a.querySelector('.font-bold.text-white') || {}).textContent || a.textContent.trim().slice(0, 80),
+          url: a.href || '',
+          source: (a.querySelector('.uppercase') || {}).textContent || 'Web',
+          meta: (a.querySelector('.text-slate-400') || {}).textContent || ''
+        }));
+      }, 2200);
+    });
+  }
+
+  // Zero-dependency valid binary PDF-1.4 generator (works 100% offline in Canvas!)
+  const pdfEscape = (s) => String(s || '')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+
+  const wrapPdfLines = (text, maxChars = 84) => {
+    const out = [];
+    String(text || '').split(/\r?\n/).forEach(raw => {
+      if (!raw.trim()) { out.push(''); return; }
+      let line = '';
+      raw.split(/\s+/).forEach(w => {
+        if ((line + (line ? ' ' : '') + w).length > maxChars) {
+          if (line) out.push(line);
+          line = w;
+        } else {
+          line = line ? line + ' ' + w : w;
+        }
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  };
+
+  const buildSimplePdfBlob = (title, bodyText) => {
+    const lines = [title, '='.repeat(Math.min(68, title.length + 6)), '', ...wrapPdfLines(bodyText, 84)];
+    const linesPerPage = 46;
+    const pages = [];
+    for (let i = 0; i < lines.length; i += linesPerPage) pages.push(lines.slice(i, i + linesPerPage));
+    if (!pages.length) pages.push([title]);
+
+    const objects = [];
+    // 1: Catalog, 2: Pages (placeholder), 3: Font
+    objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    objects.push(''); // slot 2
+    objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+
+    const pageIds = [];
+    pages.forEach((pgLines, pIdx) => {
+      const contentOps = ['BT', '/F1 10 Tf', '50 760 Td', '14 TL'];
+      pgLines.forEach((ln, li) => {
+        if (pIdx === 0 && li === 0) contentOps.push('/F1 14 Tf');
+        else if (pIdx === 0 && li === 1) contentOps.push('/F1 10 Tf');
+        contentOps.push(`(${pdfEscape(ln)}) Tj T*`);
+      });
+      contentOps.push('ET');
+      const stream = contentOps.join('\n');
+      const contentId = objects.length + 1;
+      objects.push(`${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`);
+      const pageId = objects.length + 1;
+      pageIds.push(pageId);
+      objects.push(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents ${contentId} 0 R /Resources << /Font << /F1 3 0 R >> >> >>\nendobj\n`);
+    });
+
+    objects[1] = `2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>\nendobj\n`;
+
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    objects.forEach(obj => {
+      offsets.push(pdf.length);
+      pdf += obj;
+    });
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+    return new Blob([pdf], { type: 'application/pdf' });
+  };
+
+  const triggerBlobDownload = (filename, blob) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch {} }, 2000);
+  };
+
+  const getResearchExportPayload = () => {
+    const idea = (document.getElementById('scholarIdeaInput').value || 'AI Video Research Concept').trim();
+    const cards = Array.from(document.querySelectorAll('#scholarLiveResults a'));
+    const sources = cards.length ? cards.map(a => ({
+      title: (a.querySelector('.font-bold.text-white') || {}).textContent || a.textContent.trim().slice(0, 90),
+      source: ((a.querySelector('.uppercase') || {}).textContent || 'Scholar').replace('↗','').trim(),
+      meta: (a.querySelector('.text-slate-400') || {}).textContent || '',
+      url: a.href || ''
+    })) : [
+      { title: 'Google Scholar Query', source: 'Scholar', meta: 'Direct query link', url: (document.getElementById('scholarExtLink') || {}).href || 'https://scholar.google.com' },
+      { title: 'Google Patents Query', source: 'Patents', meta: 'Prior art link', url: (document.getElementById('patentExtLink') || {}).href || 'https://patents.google.com' }
+    ];
+    const noveltyTxt = ((document.getElementById('noveltyResultBox') || {}).innerText || '').trim();
+    const plain = `RESEARCH, GOOGLE SCHOLAR & NOVELTY LAB REPORT
+Provider: The CHAVPK Edits (NovaPulse Agentic AI)
+Date: ${new Date().toLocaleDateString('en-IN')}
+Tier: ${(state.planTier || 'free').toUpperCase()}
+
+RESEARCH IDEA / CONCEPT:
+${idea}
+
+${noveltyTxt ? 'NOVELTY & PATENT AUDIT:\n' + noveltyTxt + '\n\n' : ''}SOURCES & PRIOR ART (${sources.length}):
+${sources.map((s, i) => `${i + 1}. ${s.title} [${s.source}]\n   ${s.meta}\n   ${s.url}`).join('\n')}`;
+    return { idea, sources, noveltyTxt, plain };
+  };
+
+  // Override / upgrade Research Brief export button for multi-format saving (PDF, DOC, MD, TXT, JSON, CSV, BIB)
+  const oldExportBtn = document.getElementById('exportResearchBriefBtn');
+  if (oldExportBtn) {
+    const newExportBtn = oldExportBtn.cloneNode(true);
+    oldExportBtn.parentNode.replaceChild(newExportBtn, oldExportBtn);
+    newExportBtn.addEventListener('click', () => {
+      const fmt = (document.getElementById('researchExportFmt') || {}).value || 'pdf';
+      const { idea, sources, noveltyTxt, plain } = getResearchExportPayload();
+      const base = 'chavpk-research-report';
+      if (fmt === 'pdf') {
+        triggerBlobDownload(`${base}.pdf`, buildSimplePdfBlob('CHAVPK Research & Novelty Lab Report', plain));
+      } else if (fmt === 'doc') {
+        const docHtml = `<html><head><meta charset="utf-8"><title>${base}</title></head><body style="font-family:Arial,sans-serif;line-height:1.5"><h1>Research, Google Scholar &amp; Novelty Lab Report</h1><p><strong>Generated by:</strong> The CHAVPK Edits — ${new Date().toLocaleString('en-IN')}</p><h2>Research Concept</h2><p>${idea}</p>${noveltyTxt ? `<h2>Novelty Audit</h2><pre style="white-space:pre-wrap;background:#f4f6f9;padding:12px">${noveltyTxt}</pre>` : ''}<h2>Sources &amp; Prior Art</h2><ul>${sources.map(s => `<li><strong>${s.title}</strong> (${s.source}) — ${s.meta}<br><a href="${s.url}">${s.url}</a></li>`).join('')}</ul></body></html>`;
+        triggerBlobDownload(`${base}.doc`, new Blob([docHtml], { type: 'application/msword' }));
+      } else if (fmt === 'md') {
+        const md = `# Research, Google Scholar & Novelty Lab Report\n\n**Date:** ${new Date().toLocaleDateString('en-IN')}\n\n## Idea\n${idea}\n\n${noveltyTxt ? `## Novelty Audit\n\`\`\`\n${noveltyTxt}\n\`\`\`\n\n` : ''}## Sources\n${sources.map(s => `- [${s.title}](${s.url}) — *${s.source}* (${s.meta})`).join('\n')}`;
+        downloadFile(`${base}.md`, md, 'text/markdown');
+      } else if (fmt === 'txt') {
+        downloadFile(`${base}.txt`, plain, 'text/plain');
+      } else if (fmt === 'json') {
+        downloadFile(`${base}.json`, JSON.stringify({ generatedAt: new Date().toISOString(), tier: state.planTier, idea, noveltySummary: noveltyTxt, sources }, null, 2), 'application/json');
+      } else if (fmt === 'csv') {
+        const csv = ['Title,Source,Meta,URL', ...sources.map(s => `"${s.title.replace(/"/g,'""')}","${s.source.replace(/"/g,'""')}","${s.meta.replace(/"/g,'""')}","${s.url}"`)].join('\n');
+        downloadFile(`${base}.csv`, csv, 'text/csv');
+      } else if (fmt === 'bib') {
+        const bib = sources.map((s, i) => `@misc{chavpk_ref_${i + 1},\n  title = {${s.title}},\n  howpublished = {${s.source}},\n  note = {${s.meta}},\n  url = {${s.url}}\n}`).join('\n\n');
+        downloadFile(`${base}.bib`, bib, 'application/x-bibtex');
+      }
+      addTrace('RESEARCH_EXPORT_' + fmt.toUpperCase());
+      logToast(`Saved Research Lab file as .${fmt.toUpperCase()}!`);
+    });
+  }
+
+  // Keep Research export tier badge synced with Freemium plan
+  const syncResearchTierBadge = () => {
+    const el = document.getElementById('researchTierExportBadge');
+    if (!el) return;
+    const isPro = state.planTier && state.planTier !== 'free';
+    el.textContent = isPro ? 'Pro/Quantum: All Formats Unlocked' : 'Free Tier (All Formats Testable)';
+    el.className = isPro
+      ? 'px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[10px] font-bold'
+      : 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-semibold';
+  };
+  syncResearchTierBadge();
+
+  // Helper to record 3s WebM clip from any canvas
+  const recordCanvasClip = (canvasId, filename) => {
+    const c = document.getElementById(canvasId);
+    if (!c || !c.captureStream || !window.MediaRecorder) {
+      logToast('Video recording unavailable in this browser; save PNG instead.');
+      return;
+    }
+    const stream = c.captureStream(30);
+    const chunks = [];
+    let rec;
+    try { rec = new MediaRecorder(stream, { mimeType: 'video/webm' }); } catch { rec = new MediaRecorder(stream); }
+    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = () => {
+      triggerBlobDownload(filename, new Blob(chunks, { type: 'video/webm' }));
+      logToast(`Saved ${filename}!`);
+    };
+    rec.start();
+    logToast('Recording 3s WebM clip...');
+    setTimeout(() => { try { rec.stop(); } catch {} }, 3000);
+  };
+
+  // --- Multimodal AI Suite Save File Listeners ---
+  document.getElementById('saveThumbFileBtn').addEventListener('click', () => {
+    const fmt = document.getElementById('thumbFormatSelect').value;
+    const c = document.getElementById('thumbCanvas');
+    if (fmt === 'pdf') {
+      const txt = `Title: ${document.getElementById('thumbTitle').value}\nBadge: ${document.getElementById('thumbBadge').value}\nTheme: ${document.getElementById('thumbTheme').value}\nDimensions: 1280x720 (Scaled Preview 640x360)`;
+      triggerBlobDownload('chavpk-thumbnail-brief.pdf', buildSimplePdfBlob('CHAVPK AI Thumbnail Specification', txt));
+    } else {
+      const mime = fmt === 'jpeg' ? 'image/jpeg' : fmt === 'webp' ? 'image/webp' : 'image/png';
+      const a = document.createElement('a');
+      a.download = `chavpk-thumbnail.${fmt === 'jpeg' ? 'jpg' : fmt}`;
+      a.href = c.toDataURL(mime, 0.92);
+      a.click();
+    }
+    addTrace('AISUITE_THUMB_SAVE_' + fmt.toUpperCase());
+    logToast(`Saved thumbnail as ${fmt.toUpperCase()}!`);
+  });
+
+  document.getElementById('saveT2vPngBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'chavpk-t2v-frame.png';
+    a.href = document.getElementById('t2vCanvas').toDataURL('image/png');
+    a.click();
+    addTrace('AISUITE_T2V_PNG');
+    logToast('Saved Text-to-Video frame as PNG!');
+  });
+  document.getElementById('saveT2vWebmBtn').addEventListener('click', () => {
+    recordCanvasClip('t2vCanvas', 'chavpk-t2v-preview.webm');
+    addTrace('AISUITE_T2V_WEBM');
+  });
+  document.getElementById('saveT2vPromptBtn').addEventListener('click', () => {
+    const p = document.getElementById('t2vPrompt').value.trim();
+    const s = document.getElementById('t2vStyle').value;
+    downloadFile('chavpk-t2v-prompt.md', `# Text-to-Video Prompt Brief\n\n- **Style:** ${s}\n- **Date:** ${new Date().toLocaleDateString('en-IN')}\n\n## Prompt\n${p}\n`, 'text/markdown');
+    logToast('Saved Text-to-Video prompt (.md)!');
+  });
+
+  document.getElementById('saveV2tFileBtn').addEventListener('click', () => {
+    const fmt = document.getElementById('v2tExportFmt').value;
+    const src = document.getElementById('transcriptSource').value.trim();
+    const lang = document.getElementById('translateLang').value;
+    const tr = document.getElementById('translateOutput').textContent.trim();
+    const plain = `SOURCE TRANSCRIPT:\n${src}\n\nTRANSLATION (${lang.toUpperCase()}):\n${tr}`;
+    if (fmt === 'pdf') triggerBlobDownload('chavpk-transcript.pdf', buildSimplePdfBlob('CHAVPK Transcript & Translation', plain));
+    else if (fmt === 'srt') downloadFile('chavpk-transcript.srt', `1\n00:00:00,000 --> 00:00:15,000\n${src}\n\n2\n00:00:15,000 --> 00:00:30,000\n${tr}\n`);
+    else if (fmt === 'md') downloadFile('chavpk-transcript.md', `# Transcript & Translation (${lang.toUpperCase()})\n\n## Source\n${src}\n\n## Translated\n${tr}\n`, 'text/markdown');
+    else if (fmt === 'json') downloadFile('chavpk-transcript.json', JSON.stringify({ lang, source: src, translation: tr, ts: new Date().toISOString() }, null, 2), 'application/json');
+    else downloadFile('chavpk-transcript.txt', plain);
+    addTrace('AISUITE_V2T_SAVE_' + fmt.toUpperCase());
+    logToast(`Saved transcript as .${fmt.toUpperCase()}!`);
+  });
+
+  document.getElementById('saveA2vPngBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'chavpk-audio-visualizer.png';
+    a.href = document.getElementById('a2vCanvas').toDataURL('image/png');
+    a.click();
+    logToast('Saved Audio-to-Video visualizer PNG!');
+  });
+  document.getElementById('saveA2vWebmBtn').addEventListener('click', () => {
+    recordCanvasClip('a2vCanvas', 'chavpk-audio-visualizer.webm');
+    addTrace('AISUITE_A2V_WEBM');
+  });
+
+  document.getElementById('saveLensPngBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'chavpk-image-scan.png';
+    a.href = document.getElementById('lensCanvas').toDataURL('image/png');
+    a.click();
+    logToast('Saved Image Scan PNG!');
+  });
+  document.getElementById('saveLensPdfBtn').addEventListener('click', () => {
+    const txt = (document.getElementById('lensOutput').textContent || '').trim();
+    triggerBlobDownload('chavpk-image-scan-report.pdf', buildSimplePdfBlob('CHAVPK Visual Scan Report', txt));
+    logToast('Saved Image Scan PDF report!');
+  });
+  document.getElementById('saveLensJsonBtn').addEventListener('click', () => {
+    downloadFile('chavpk-image-scan.json', JSON.stringify({ scan: document.getElementById('lensOutput').textContent.trim(), ts: new Date().toISOString() }, null, 2), 'application/json');
+    logToast('Saved Image Scan JSON!');
+  });
+
+  document.getElementById('saveCamSnapBtn').addEventListener('click', () => {
+    const v = document.getElementById('camPreview');
+    if (!v || !v.videoWidth) { logToast('Enable camera first to capture a snapshot.'); return; }
+    const tmp = document.createElement('canvas');
+    tmp.width = v.videoWidth; tmp.height = v.videoHeight;
+    tmp.getContext('2d').drawImage(v, 0, 0);
+    const a = document.createElement('a'); a.download = 'chavpk-camera-snapshot.png'; a.href = tmp.toDataURL('image/png'); a.click();
+    logToast('Saved camera snapshot PNG!');
+  });
+  document.getElementById('saveSensorLogBtn').addEventListener('click', () => {
+    const log = { status: document.getElementById('sensorStatus').textContent.trim(), lens: document.getElementById('lensOutput').textContent.trim(), ts: new Date().toISOString() };
+    downloadFile('chavpk-sensor-gps-log.json', JSON.stringify(log, null, 2), 'application/json');
+    logToast('Saved sensor & GPS log!');
+  });
+
+  // Save All Multimodal Suite Data (JSON / PDF)
+  const buildSuiteBundle = () => ({
+    app: 'The CHAVPK Edits — Multimodal AI Creation Suite',
+    exportedAt: new Date().toISOString(),
+    thumbnail: { title: document.getElementById('thumbTitle').value, badge: document.getElementById('thumbBadge').value, theme: document.getElementById('thumbTheme').value },
+    textToVideo: { prompt: document.getElementById('t2vPrompt').value, style: document.getElementById('t2vStyle').value },
+    videoToText: { source: document.getElementById('transcriptSource').value, lang: document.getElementById('translateLang').value, translation: document.getElementById('translateOutput').textContent },
+    lensAndSensors: { lens: document.getElementById('lensOutput').textContent, sensors: document.getElementById('sensorStatus').textContent }
+  });
+  document.getElementById('aiSaveAllJsonBtn').addEventListener('click', () => {
+    downloadFile('chavpk-ai-suite-bundle.json', JSON.stringify(buildSuiteBundle(), null, 2), 'application/json');
+    addTrace('AISUITE_BUNDLE_JSON');
+    logToast('Saved full AI Suite bundle (.json)!');
+  });
+  document.getElementById('aiSaveAllPdfBtn').addEventListener('click', () => {
+    const b = buildSuiteBundle();
+    const txt = `THUMBNAIL DESIGNER\nTitle: ${b.thumbnail.title}\nBadge: ${b.thumbnail.badge}\nTheme: ${b.thumbnail.theme}\n\nTEXT-TO-VIDEO STUDIO\nStyle: ${b.textToVideo.style}\nPrompt: ${b.textToVideo.prompt}\n\nVIDEO-TO-TEXT & TRANSLATION (${b.videoToText.lang.toUpperCase()})\nSource: ${b.videoToText.source}\nTranslation: ${b.videoToText.translation}\n\nIMAGE SCAN & DEVICE SENSORS\nLens: ${b.lensAndSensors.lens}\nSensors: ${b.lensAndSensors.sensors}`;
+    triggerBlobDownload('chavpk-ai-suite-report.pdf', buildSimplePdfBlob('CHAVPK Multimodal AI Suite Report', txt));
+    addTrace('AISUITE_BUNDLE_PDF');
+    logToast('Saved full AI Suite report (.pdf)!');
+  });
 
 })();
 </script>
